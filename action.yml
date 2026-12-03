@@ -1,0 +1,263 @@
+name: tfplan-lens
+description: Summarize a Terraform plan with a risk score and post it as a single sticky pull request comment.
+author: GavinDPinto
+branding:
+  icon: eye
+  color: purple
+
+inputs:
+  plan:
+    description: >
+      Path to the plan, relative to working-directory. Either JSON from
+      `terraform show -json plan.out`, or a binary plan file, which is converted
+      with `terraform show -json` (needs Terraform on PATH and an initialized
+      working directory).
+    required: true
+  working-directory:
+    description: Directory to run in.
+    default: "."
+  fail-on:
+    description: >
+      Fail the step when the plan matches any of these conditions
+      (comma-separated): destroy, replace, high, medium, any. The comment is
+      still posted first.
+    default: ""
+  ignore:
+    description: Resource address globs to leave out of the summary, separated by commas or newlines.
+    default: ""
+  title:
+    description: Heading of the summary, e.g. the environment name.
+    default: ""
+  comment:
+    description: Post or update a sticky comment on the pull request ("true" or "false").
+    default: "true"
+  comment-key:
+    description: >
+      Identifies the sticky comment. Use a different key per plan to keep one
+      comment per environment. Defaults to the title, or "default".
+    default: ""
+  step-summary:
+    description: Also write the summary to the job summary ("true" or "false").
+    default: "true"
+  github-token:
+    description: "Token used to download the release and to post the comment. Needs `pull-requests: write`."
+    default: ${{ github.token }}
+  version:
+    description: >
+      tfplan-lens version to install: "latest", a release tag such as "v1.2.0",
+      or "source" to build this action's own checkout (needs Go on PATH).
+    default: latest
+
+outputs:
+  risk:
+    description: Overall risk level (low, medium or high).
+    value: ${{ steps.run.outputs.risk }}
+  create:
+    description: Number of resources to create.
+    value: ${{ steps.run.outputs.create }}
+  update:
+    description: Number of resources to update in place.
+    value: ${{ steps.run.outputs.update }}
+  replace:
+    description: Number of resources to replace.
+    value: ${{ steps.run.outputs.replace }}
+  destroy:
+    description: Number of resources to destroy.
+    value: ${{ steps.run.outputs.destroy }}
+  total:
+    description: Total number of changed resources.
+    value: ${{ steps.run.outputs.total }}
+  failed:
+    description: '"true" when a fail-on condition was met.'
+    value: ${{ steps.run.outputs.failed }}
+  markdown-file:
+    description: Path of the Markdown summary.
+    value: ${{ steps.run.outputs.markdown-file }}
+  json-file:
+    description: Path of the JSON report.
+    value: ${{ steps.run.outputs.json-file }}
+  comment-url:
+    description: URL of the sticky comment, when one was posted.
+    value: ${{ steps.comment.outputs.result }}
+
+runs:
+  using: composite
+  steps:
+    - name: Install tfplan-lens
+      shell: bash
+      env:
+        VERSION: ${{ inputs.version }}
+        ACTION_PATH: ${{ github.action_path }}
+        REPO: GavinDPinto/tfplan-lens
+      run: |
+        set -euo pipefail
+        bin_dir="${RUNNER_TEMP}/tfplan-lens-bin"
+        mkdir -p "$bin_dir"
+        exe=""
+        if [[ "$RUNNER_OS" == "Windows" ]]; then exe=".exe"; fi
+
+        if [[ "$VERSION" == "source" ]]; then
+          if ! command -v go >/dev/null; then
+            echo "::error::version: source needs Go on PATH (add actions/setup-go before this step)"
+            exit 1
+          fi
+          (cd "$ACTION_PATH" && go build -trimpath -ldflags "-s -w -X main.version=source" -o "$bin_dir/tfplan-lens$exe" ./cmd/tfplan-lens)
+        else
+          case "$RUNNER_OS" in
+            Linux) os=linux ;; macOS) os=darwin ;; Windows) os=windows ;;
+            *) echo "::error::unsupported runner OS: $RUNNER_OS"; exit 1 ;;
+          esac
+          case "$RUNNER_ARCH" in
+            X64) arch=amd64 ;; ARM64) arch=arm64 ;;
+            *) echo "::error::unsupported runner architecture: $RUNNER_ARCH"; exit 1 ;;
+          esac
+          ext="tar.gz"
+          if [[ "$os" == "windows" ]]; then ext="zip"; fi
+          asset="tfplan-lens_${os}_${arch}.${ext}"
+          if [[ "$VERSION" == "latest" ]]; then
+            base="https://github.com/${REPO}/releases/latest/download"
+          else
+            base="https://github.com/${REPO}/releases/download/v${VERSION#v}"
+          fi
+          tmp="$(mktemp -d)"
+          echo "Downloading ${base}/${asset}"
+          curl -fsSL --retry 3 -o "$tmp/$asset" "$base/$asset"
+          curl -fsSL --retry 3 -o "$tmp/checksums.txt" "$base/checksums.txt"
+          expected="$(awk -v f="$asset" '$2 == f {print $1}' "$tmp/checksums.txt")"
+          if command -v sha256sum >/dev/null; then
+            actual="$(sha256sum "$tmp/$asset" | awk '{print $1}')"
+          else
+            actual="$(shasum -a 256 "$tmp/$asset" | awk '{print $1}')"
+          fi
+          if [[ -z "$expected" || "$expected" != "$actual" ]]; then
+            echo "::error::checksum mismatch for $asset"
+            exit 1
+          fi
+          if [[ "$ext" == "zip" ]]; then
+            unzip -q -o "$tmp/$asset" -d "$tmp/extract"
+          else
+            mkdir -p "$tmp/extract" && tar -xzf "$tmp/$asset" -C "$tmp/extract"
+          fi
+          mv "$tmp/extract/tfplan-lens$exe" "$bin_dir/"
+        fi
+        echo "$bin_dir" >> "$GITHUB_PATH"
+        "$bin_dir/tfplan-lens$exe" --version
+
+    - name: Summarize plan
+      id: run
+      shell: bash
+      working-directory: ${{ inputs.working-directory }}
+      env:
+        PLAN: ${{ inputs.plan }}
+        FAIL_ON: ${{ inputs.fail-on }}
+        IGNORE: ${{ inputs.ignore }}
+        TITLE: ${{ inputs.title }}
+        STEP_SUMMARY: ${{ inputs.step-summary }}
+      run: |
+        set -euo pipefail
+        out="$(mktemp -d "${RUNNER_TEMP}/tfplan-lens.XXXXXX")"
+
+        if [[ ! -f "$PLAN" ]]; then
+          echo "::error::plan file not found: $PLAN (in $(pwd))"
+          exit 1
+        fi
+        plan_json="$PLAN"
+        first="$(head -c 4096 "$PLAN" | tr -d '[:space:]' | cut -c1)"
+        if [[ "$first" != "{" ]]; then
+          echo "Binary plan detected; converting with terraform show -json"
+          terraform show -json "$PLAN" > "$out/plan.json"
+          plan_json="$out/plan.json"
+        fi
+
+        args=()
+        if [[ -n "$IGNORE" ]]; then args+=("--ignore=$IGNORE"); fi
+        if [[ -n "$TITLE" ]]; then args+=("--title=$TITLE"); fi
+
+        # The JSON report never fails; it feeds the step outputs.
+        tfplan-lens --format=json ${args[@]+"${args[@]}"} "$plan_json" > "$out/summary.json"
+
+        set +e
+        tfplan-lens --format=markdown --fail-on="$FAIL_ON" ${args[@]+"${args[@]}"} "$plan_json" > "$out/summary.md"
+        code=$?
+        set -e
+        if [[ $code -ge 2 ]]; then
+          echo "::error::tfplan-lens exited with code $code"
+          exit "$code"
+        fi
+
+        failed=false
+        if [[ $code -eq 1 ]]; then failed=true; fi
+        {
+          echo "risk=$(jq -r '.risk.level' "$out/summary.json")"
+          for k in create update replace destroy total; do
+            echo "$k=$(jq -r ".summary.$k" "$out/summary.json")"
+          done
+          echo "failed=$failed"
+          echo "markdown-file=$out/summary.md"
+          echo "json-file=$out/summary.json"
+        } >> "$GITHUB_OUTPUT"
+
+        if [[ "$STEP_SUMMARY" == "true" ]]; then
+          cat "$out/summary.md" >> "$GITHUB_STEP_SUMMARY"
+        fi
+
+    - name: Post sticky pull request comment
+      id: comment
+      if: inputs.comment == 'true' && github.event.pull_request
+      uses: actions/github-script@v8
+      env:
+        SUMMARY_FILE: ${{ steps.run.outputs.markdown-file }}
+        COMMENT_KEY: ${{ inputs.comment-key || inputs.title || 'default' }}
+      with:
+        github-token: ${{ inputs.github-token }}
+        result-encoding: string
+        script: |
+          const fs = require('fs');
+          // The hidden marker identifies our comment so it can be updated in place.
+          const key = process.env.COMMENT_KEY.replace(/--+/g, '-').replace(/>/g, '');
+          const marker = `<!-- tfplan-lens:${key} -->`;
+
+          let body = fs.readFileSync(process.env.SUMMARY_FILE, 'utf8');
+          const limit = 65000; // GitHub rejects comments over 65536 characters.
+          if (body.length > limit) {
+            body = body.slice(0, body.lastIndexOf('\n', limit));
+            // Close whatever the cut left open so the note renders.
+            if ((body.match(/^```/gm) || []).length % 2) body += '\n```';
+            const open = (body.match(/<details/g) || []).length - (body.match(/<\/details>/g) || []).length;
+            body += '\n\n</details>'.repeat(Math.max(0, open));
+            body += '\n\n> [!NOTE]\n> This summary was truncated to fit in a comment. The full report is in the job summary.\n';
+          }
+          body = `${marker}\n${body}`;
+
+          const { owner, repo } = context.repo;
+          const issue_number = context.payload.pull_request.number;
+          try {
+            const comments = await github.paginate(github.rest.issues.listComments, { owner, repo, issue_number, per_page: 100 });
+            const existing = comments.find(c => (c.body || '').startsWith(marker));
+            if (existing) {
+              const { data } = await github.rest.issues.updateComment({ owner, repo, comment_id: existing.id, body });
+              core.info(`Updated ${data.html_url}`);
+              return data.html_url;
+            }
+            const { data } = await github.rest.issues.createComment({ owner, repo, issue_number, body });
+            core.info(`Created ${data.html_url}`);
+            return data.html_url;
+          } catch (err) {
+            if (err.status === 403 || err.status === 404) {
+              // Typical for pull requests from forks, where the token is read-only.
+              core.warning(`Could not comment on the pull request (${err.status}): ${err.message}. ` +
+                'Grant `pull-requests: write`; the summary is still in the job summary.');
+              return '';
+            }
+            throw err;
+          }
+
+    - name: Enforce fail-on
+      if: steps.run.outputs.failed == 'true'
+      shell: bash
+      env:
+        FAIL_ON: ${{ inputs.fail-on }}
+        RISK: ${{ steps.run.outputs.risk }}
+      run: |
+        echo "::error title=tfplan-lens::Plan matched fail-on=${FAIL_ON} (risk: ${RISK}). See the summary for details."
+        exit 1
