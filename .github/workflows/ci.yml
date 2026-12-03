@@ -1,0 +1,130 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: Test (${{ matrix.os }})
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-go@v6
+        with:
+          go-version-file: go.mod
+      - name: Check formatting
+        if: runner.os == 'Linux'
+        run: |
+          unformatted="$(gofmt -l .)"
+          if [ -n "$unformatted" ]; then
+            echo "::error::These files need gofmt:"; echo "$unformatted"; exit 1
+          fi
+      - name: Vet
+        run: go vet ./...
+      - name: Test
+        if: runner.os != 'Windows'
+        run: go test -race -count=1 -coverprofile=coverage.out ./...
+      - name: Test (Windows)
+        if: runner.os == 'Windows'
+        run: go test -count=1 ./...
+      - name: Coverage
+        if: runner.os == 'Linux'
+        run: go tool cover -func=coverage.out | tail -1
+      - name: Build
+        run: go build ./cmd/tfplan-lens
+
+  goreleaser:
+    name: GoReleaser check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-go@v6
+        with:
+          go-version-file: go.mod
+      - uses: goreleaser/goreleaser-action@v6
+        with:
+          version: "~> v2"
+          args: check
+      - uses: goreleaser/goreleaser-action@v6
+        with:
+          version: "~> v2"
+          args: release --snapshot --clean --skip=publish
+      - name: List artifacts
+        run: ls -l dist/*.tar.gz dist/*.zip dist/checksums.txt
+
+  action:
+    name: Action self-test
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-go@v6
+        with:
+          go-version-file: go.mod
+
+      - name: Run the action on a sample plan
+        id: lens
+        uses: ./
+        with:
+          version: source
+          plan: testdata/fixtures/rds_replace.json
+          title: "tfplan-lens self-test (sample plan, not this PR's infrastructure)"
+          comment-key: ci-self-test
+          # Fork PRs get a read-only token, so only comment on same-repo PRs.
+          comment: ${{ github.event.pull_request.head.repo.full_name == github.repository }}
+
+      - name: Check outputs
+        env:
+          RISK: ${{ steps.lens.outputs.risk }}
+          REPLACE: ${{ steps.lens.outputs.replace }}
+          TOTAL: ${{ steps.lens.outputs.total }}
+          FAILED: ${{ steps.lens.outputs.failed }}
+          MD: ${{ steps.lens.outputs.markdown-file }}
+        run: |
+          set -x
+          test "$RISK" = high
+          test "$REPLACE" = 1
+          test "$TOTAL" = 3
+          test "$FAILED" = false
+          grep -q 'aws_db_instance.orders' "$MD"
+
+      - name: Run the action with fail-on
+        id: failing
+        continue-on-error: true
+        uses: ./
+        with:
+          version: source
+          plan: testdata/fixtures/s3_destroy.json
+          fail-on: destroy
+          ignore: aws_s3_bucket_versioning.*
+          comment: "false"
+          step-summary: "false"
+
+      - name: Check that fail-on failed the step
+        env:
+          OUTCOME: ${{ steps.failing.outcome }}
+          FAILED: ${{ steps.failing.outputs.failed }}
+          DESTROY: ${{ steps.failing.outputs.destroy }}
+        run: |
+          set -x
+          test "$OUTCOME" = failure
+          test "$FAILED" = true
+          test "$DESTROY" = 4
