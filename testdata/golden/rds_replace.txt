@@ -1,0 +1,29 @@
+Terraform plan summary (Terraform 1.9.5)
+
+  + 0 to create   ~ 2 to update   -/+ 1 to replace   - 0 to destroy
+
+Risk: HIGH
+  HIGH   Stateful database replaced — the existing object and its data are destroyed
+         • aws_db_instance.orders (forced by storage_encrypted, kms_key_id; no final snapshot (skip_final_snapshot = true))
+  MEDIUM DNS resource modified
+         • aws_route53_record.orders_db (changes records, ttl)
+
+REPLACE (1)
+  -/+ aws_db_instance.orders  [database]
+        ~ engine_version = "15.4" -> "15.7"
+        ~ instance_class = "db.t3.large" -> "db.r6g.large"
+        ~ kms_key_id = "" -> "arn:aws:kms:us-east-1:123456789012:key/6f1c2d3e-4b5a-6978-8a9b-0c1d2e3f4a5b" # forces replacement
+        ~ multi_az = false -> true
+        ~ password = (sensitive) -> (sensitive)
+        ~ storage_encrypted = false -> true # forces replacement
+        (9 computed attributes known after apply)
+
+UPDATE (2)
+    ~ aws_db_parameter_group.orders
+        + parameter[0].apply_method = "immediate"
+        + parameter[0].name = "log_connections"
+        + parameter[0].value = "1"
+        ~ parameter[2].value = "0" -> "1"
+    ~ aws_route53_record.orders_db  [DNS]
+        ~ records = ["orders-prod.c9akciq32.us-east-1.rds.amazonaws.com"] -> (known after apply)
+        ~ ttl = 300 -> 60

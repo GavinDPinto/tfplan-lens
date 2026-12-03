@@ -1,0 +1,160 @@
+{
+  "tool": "tfplan-lens",
+  "version": "v0.0.0-test",
+  "terraform_version": "1.9.5",
+  "format_version": "1.2",
+  "summary": {
+    "create": 2,
+    "update": 2,
+    "replace": 0,
+    "destroy": 1,
+    "total": 5
+  },
+  "risk": {
+    "level": "high",
+    "reasons": [
+      {
+        "severity": "high",
+        "message": "IAM resource destroyed",
+        "resources": [
+          {
+            "address": "aws_iam_user.legacy_ci"
+          }
+        ]
+      },
+      {
+        "severity": "high",
+        "message": "Trust policy allows wildcard OIDC subjects",
+        "resources": [
+          {
+            "address": "aws_iam_role.github_actions",
+            "detail": "token.actions.githubusercontent.com:sub = \"repo:acme/*\""
+          }
+        ]
+      },
+      {
+        "severity": "high",
+        "message": "AdministratorAccess policy attached",
+        "resources": [
+          {
+            "address": "aws_iam_role_policy_attachment.break_glass_admin",
+            "detail": "arn:aws:iam::aws:policy/AdministratorAccess"
+          }
+        ]
+      },
+      {
+        "severity": "medium",
+        "message": "IAM resource modified",
+        "resources": [
+          {
+            "address": "aws_iam_policy.deploy",
+            "detail": "changes policy"
+          },
+          {
+            "address": "aws_iam_role.github_actions",
+            "detail": "changes assume_role_policy, max_session_duration"
+          }
+        ]
+      },
+      {
+        "severity": "medium",
+        "message": "IAM policy grants wildcard service permissions",
+        "resources": [
+          {
+            "address": "aws_iam_policy.deploy",
+            "detail": "Allow ecr:* on *"
+          }
+        ]
+      },
+      {
+        "severity": "low",
+        "message": "IAM resource created",
+        "resources": [
+          {
+            "address": "aws_iam_access_key.deploy_bot"
+          },
+          {
+            "address": "aws_iam_role_policy_attachment.break_glass_admin"
+          }
+        ]
+      }
+    ]
+  },
+  "changes": [
+    {
+      "address": "aws_iam_user.legacy_ci",
+      "type": "aws_iam_user",
+      "provider": "registry.terraform.io/hashicorp/aws",
+      "action": "destroy",
+      "action_reason": "delete_because_no_resource_config",
+      "category": "iam",
+      "dangerous": true
+    },
+    {
+      "address": "aws_iam_policy.deploy",
+      "type": "aws_iam_policy",
+      "provider": "registry.terraform.io/hashicorp/aws",
+      "action": "update",
+      "category": "iam",
+      "dangerous": true,
+      "attributes": [
+        {
+          "path": "policy.Statement[1].Action",
+          "before": null,
+          "after": "ecr:*"
+        },
+        {
+          "path": "policy.Statement[1].Effect",
+          "before": null,
+          "after": "Allow"
+        },
+        {
+          "path": "policy.Statement[1].Resource",
+          "before": null,
+          "after": "*"
+        },
+        {
+          "path": "policy.Statement[1].Sid",
+          "before": null,
+          "after": "Images"
+        }
+      ]
+    },
+    {
+      "address": "aws_iam_role.github_actions",
+      "type": "aws_iam_role",
+      "provider": "registry.terraform.io/hashicorp/aws",
+      "action": "update",
+      "category": "iam",
+      "dangerous": true,
+      "attributes": [
+        {
+          "path": "assume_role_policy.Statement[0].Condition.StringLike[\"token.actions.githubusercontent.com:sub\"]",
+          "before": "repo:acme/infra:ref:refs/heads/main",
+          "after": "repo:acme/*"
+        },
+        {
+          "path": "max_session_duration",
+          "before": 3600,
+          "after": 7200
+        }
+      ]
+    },
+    {
+      "address": "aws_iam_access_key.deploy_bot",
+      "type": "aws_iam_access_key",
+      "provider": "registry.terraform.io/hashicorp/aws",
+      "action": "create",
+      "category": "iam",
+      "dangerous": true
+    },
+    {
+      "address": "aws_iam_role_policy_attachment.break_glass_admin",
+      "type": "aws_iam_role_policy_attachment",
+      "provider": "registry.terraform.io/hashicorp/aws",
+      "action": "create",
+      "category": "iam",
+      "dangerous": true
+    }
+  ]
+}

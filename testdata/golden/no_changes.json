@@ -1,0 +1,23 @@
+{
+  "tool": "tfplan-lens",
+  "version": "v0.0.0-test",
+  "terraform_version": "1.9.5",
+  "format_version": "1.2",
+  "summary": {
+    "create": 0,
+    "update": 0,
+    "replace": 0,
+    "destroy": 0,
+    "total": 0
+  },
+  "risk": {
+    "level": "low",
+    "reasons": [
+      {
+        "severity": "low",
+        "message": "No changes"
+      }
+    ]
+  },
+  "changes": []
+}

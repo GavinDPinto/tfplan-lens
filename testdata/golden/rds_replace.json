@@ -1,0 +1,142 @@
+{
+  "tool": "tfplan-lens",
+  "version": "v0.0.0-test",
+  "terraform_version": "1.9.5",
+  "format_version": "1.2",
+  "summary": {
+    "create": 0,
+    "update": 2,
+    "replace": 1,
+    "destroy": 0,
+    "total": 3
+  },
+  "risk": {
+    "level": "high",
+    "reasons": [
+      {
+        "severity": "high",
+        "message": "Stateful database replaced — the existing object and its data are destroyed",
+        "resources": [
+          {
+            "address": "aws_db_instance.orders",
+            "detail": "forced by storage_encrypted, kms_key_id; no final snapshot (skip_final_snapshot = true)"
+          }
+        ]
+      },
+      {
+        "severity": "medium",
+        "message": "DNS resource modified",
+        "resources": [
+          {
+            "address": "aws_route53_record.orders_db",
+            "detail": "changes records, ttl"
+          }
+        ]
+      }
+    ]
+  },
+  "changes": [
+    {
+      "address": "aws_db_instance.orders",
+      "type": "aws_db_instance",
+      "provider": "registry.terraform.io/hashicorp/aws",
+      "action": "replace",
+      "action_reason": "replace_because_cannot_update",
+      "category": "database",
+      "stateful": true,
+      "dangerous": true,
+      "forced_by": [
+        "storage_encrypted",
+        "kms_key_id"
+      ],
+      "attributes": [
+        {
+          "path": "engine_version",
+          "before": "15.4",
+          "after": "15.7"
+        },
+        {
+          "path": "instance_class",
+          "before": "db.t3.large",
+          "after": "db.r6g.large"
+        },
+        {
+          "path": "kms_key_id",
+          "before": "",
+          "after": "arn:aws:kms:us-east-1:123456789012:key/6f1c2d3e-4b5a-6978-8a9b-0c1d2e3f4a5b",
+          "forces_replacement": true
+        },
+        {
+          "path": "multi_az",
+          "before": false,
+          "after": true
+        },
+        {
+          "path": "password",
+          "before": "(sensitive)",
+          "after": "(sensitive)",
+          "sensitive": true
+        },
+        {
+          "path": "storage_encrypted",
+          "before": false,
+          "after": true,
+          "forces_replacement": true
+        }
+      ],
+      "hidden_computed": 9
+    },
+    {
+      "address": "aws_db_parameter_group.orders",
+      "type": "aws_db_parameter_group",
+      "provider": "registry.terraform.io/hashicorp/aws",
+      "action": "update",
+      "dangerous": false,
+      "attributes": [
+        {
+          "path": "parameter[0].apply_method",
+          "before": null,
+          "after": "immediate"
+        },
+        {
+          "path": "parameter[0].name",
+          "before": null,
+          "after": "log_connections"
+        },
+        {
+          "path": "parameter[0].value",
+          "before": null,
+          "after": "1"
+        },
+        {
+          "path": "parameter[2].value",
+          "before": "0",
+          "after": "1"
+        }
+      ]
+    },
+    {
+      "address": "aws_route53_record.orders_db",
+      "type": "aws_route53_record",
+      "provider": "registry.terraform.io/hashicorp/aws",
+      "action": "update",
+      "category": "dns",
+      "dangerous": true,
+      "attributes": [
+        {
+          "path": "records",
+          "before": [
+            "orders-prod.c9akciq32.us-east-1.rds.amazonaws.com"
+          ],
+          "after": "(known after apply)",
+          "unknown": true
+        },
+        {
+          "path": "ttl",
+          "before": 300,
+          "after": 60
+        }
+      ]
+    }
+  ]
+}

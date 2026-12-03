@@ -1,0 +1,189 @@
+{
+  "tool": "tfplan-lens",
+  "version": "v0.0.0-test",
+  "terraform_version": "1.9.5",
+  "format_version": "1.2",
+  "summary": {
+    "create": 1,
+    "update": 2,
+    "replace": 0,
+    "destroy": 1,
+    "total": 4
+  },
+  "risk": {
+    "level": "high",
+    "reasons": [
+      {
+        "severity": "high",
+        "message": "Security group / firewall resource destroyed",
+        "resources": [
+          {
+            "address": "aws_security_group_rule.legacy_office_ssh"
+          }
+        ]
+      },
+      {
+        "severity": "high",
+        "message": "Ingress opened to the internet on non-web ports",
+        "resources": [
+          {
+            "address": "aws_security_group.bastion",
+            "detail": "tcp port 22 from 0.0.0.0/0"
+          }
+        ]
+      },
+      {
+        "severity": "medium",
+        "message": "Security group / firewall resource modified",
+        "resources": [
+          {
+            "address": "aws_security_group.bastion",
+            "detail": "changes ingress, tags, tags_all"
+          },
+          {
+            "address": "aws_security_group.web_alb",
+            "detail": "changes ingress"
+          }
+        ]
+      },
+      {
+        "severity": "medium",
+        "message": "Ingress opened to the internet on HTTP/HTTPS",
+        "resources": [
+          {
+            "address": "aws_security_group.web_alb",
+            "detail": "tcp port 443 from 0.0.0.0/0, ::/0"
+          }
+        ]
+      },
+      {
+        "severity": "low",
+        "message": "Security group / firewall resource created",
+        "resources": [
+          {
+            "address": "aws_vpc_security_group_ingress_rule.app_from_alb"
+          }
+        ]
+      }
+    ]
+  },
+  "changes": [
+    {
+      "address": "aws_security_group_rule.legacy_office_ssh",
+      "type": "aws_security_group_rule",
+      "provider": "registry.terraform.io/hashicorp/aws",
+      "action": "destroy",
+      "category": "network-security",
+      "dangerous": true
+    },
+    {
+      "address": "aws_security_group.bastion",
+      "type": "aws_security_group",
+      "provider": "registry.terraform.io/hashicorp/aws",
+      "action": "update",
+      "category": "network-security",
+      "dangerous": true,
+      "attributes": [
+        {
+          "path": "ingress[0].cidr_blocks",
+          "before": null,
+          "after": [
+            "0.0.0.0/0"
+          ]
+        },
+        {
+          "path": "ingress[0].description",
+          "before": null,
+          "after": "Temporary vendor SSH access"
+        },
+        {
+          "path": "ingress[0].from_port",
+          "before": null,
+          "after": 22
+        },
+        {
+          "path": "ingress[0].protocol",
+          "before": null,
+          "after": "tcp"
+        },
+        {
+          "path": "ingress[0].self",
+          "before": null,
+          "after": false
+        },
+        {
+          "path": "ingress[0].to_port",
+          "before": null,
+          "after": 22
+        },
+        {
+          "path": "tags.Owner",
+          "before": null,
+          "after": "platform-team"
+        },
+        {
+          "path": "tags_all.Owner",
+          "before": null,
+          "after": "platform-team"
+        }
+      ]
+    },
+    {
+      "address": "aws_security_group.web_alb",
+      "type": "aws_security_group",
+      "provider": "registry.terraform.io/hashicorp/aws",
+      "action": "update",
+      "category": "network-security",
+      "dangerous": true,
+      "attributes": [
+        {
+          "path": "ingress[0].cidr_blocks",
+          "before": null,
+          "after": [
+            "0.0.0.0/0"
+          ]
+        },
+        {
+          "path": "ingress[0].description",
+          "before": null,
+          "after": "HTTPS"
+        },
+        {
+          "path": "ingress[0].from_port",
+          "before": null,
+          "after": 443
+        },
+        {
+          "path": "ingress[0].ipv6_cidr_blocks",
+          "before": null,
+          "after": [
+            "::/0"
+          ]
+        },
+        {
+          "path": "ingress[0].protocol",
+          "before": null,
+          "after": "tcp"
+        },
+        {
+          "path": "ingress[0].self",
+          "before": null,
+          "after": false
+        },
+        {
+          "path": "ingress[0].to_port",
+          "before": null,
+          "after": 443
+        }
+      ]
+    },
+    {
+      "address": "aws_vpc_security_group_ingress_rule.app_from_alb",
+      "type": "aws_vpc_security_group_ingress_rule",
+      "provider": "registry.terraform.io/hashicorp/aws",
+      "action": "create",
+      "category": "network-security",
+      "dangerous": true
+    }
+  ]
+}

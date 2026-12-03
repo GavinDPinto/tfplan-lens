@@ -1,0 +1,54 @@
+Terraform plan summary (Terraform 1.9.5)
+
+  + 3 to create   ~ 4 to update   -/+ 2 to replace   - 1 to destroy   . 1 to forget
+
+Risk: HIGH
+  HIGH   Deletion protection disabled
+         • aws_dynamodb_table.sessions (deletion_protection_enabled = false)
+  MEDIUM Resource destroyed
+         • aws_instance.legacy
+  MEDIUM Resource replaced
+         • aws_instance.worker["blue"] (requested with -replace)
+         • module.app.aws_ecs_task_definition.api (forced by container_definitions)
+  MEDIUM Database resource modified
+         • aws_dynamodb_table.sessions (changes deletion_protection_enabled, point_in_time_recovery)
+  MEDIUM KMS / secrets resource modified
+         • aws_kms_key.app (changes enable_key_rotation)
+  MEDIUM Removed from state without being destroyed (forget)
+         • aws_ssm_parameter.feature_flags
+
+DESTROY (1)
+    - aws_instance.legacy  [deposed object a1b2c3d4]
+
+REPLACE (2)
+  -/+ aws_instance.worker["blue"]  [requested with -replace]
+        (3 computed attributes known after apply)
+  -/+ module.app.aws_ecs_task_definition.api  [create before destroy]
+        ~ container_definitions[0].environment[0].value = "false" -> "true" # forces replacement
+        ~ container_definitions[0].image = "123456789012.dkr.ecr.us-east-1.amazonaws.com/api:1.4.2" -> "123456789012.dkr.ecr.us-east-1.amazonaws.com/api:1.5.0" # forces replacement
+        (4 computed attributes known after apply)
+
+UPDATE (4)
+    ~ aws_dynamodb_table.sessions  [database]
+        ~ deletion_protection_enabled = true -> false
+        ~ point_in_time_recovery[0].enabled = true -> false
+    ~ aws_kms_key.app  [KMS / secrets]
+        ~ enable_key_rotation = false -> true
+    ~ aws_lambda_function.thumbnailer
+        ~ architectures = ["x86_64"] -> ["arm64"]
+        ~ environment[0].variables.API_TOKEN = (sensitive) -> (sensitive)
+        ~ memory_size = 512 -> 1024
+        ~ runtime = "nodejs18.x" -> "nodejs20.x"
+        + tags.cost-center = "cc-1042"
+        + tags_all.cost-center = "cc-1042"
+    ~ module.app.aws_ecs_service.api
+        ~ desired_count = 4 -> 6
+        ~ task_definition = "arn:aws:ecs:us-east-1:123456789012:task-definition/api:41" -> (known after apply)
+
+FORGET (1)
+    . aws_ssm_parameter.feature_flags
+
+CREATE (3)
+    + aws_cloudwatch_log_group.thumbnailer
+    + module.monitoring.aws_cloudwatch_metric_alarm.api_5xx
+    + module.monitoring.aws_cloudwatch_metric_alarm.api_latency

@@ -1,0 +1,94 @@
+{
+  "tool": "tfplan-lens",
+  "version": "v0.0.0-test",
+  "terraform_version": "1.9.5",
+  "format_version": "1.2",
+  "summary": {
+    "create": 0,
+    "update": 0,
+    "replace": 0,
+    "destroy": 5,
+    "total": 5
+  },
+  "risk": {
+    "level": "high",
+    "reasons": [
+      {
+        "severity": "high",
+        "message": "Stateful storage destroyed — data will be permanently lost",
+        "resources": [
+          {
+            "address": "aws_s3_bucket.audit_logs",
+            "detail": "force_destroy = true deletes all objects"
+          }
+        ]
+      },
+      {
+        "severity": "high",
+        "message": "Storage resource destroyed",
+        "resources": [
+          {
+            "address": "aws_s3_bucket_lifecycle_configuration.audit_logs"
+          },
+          {
+            "address": "aws_s3_bucket_public_access_block.audit_logs"
+          },
+          {
+            "address": "aws_s3_bucket_server_side_encryption_configuration.audit_logs"
+          },
+          {
+            "address": "aws_s3_bucket_versioning.audit_logs"
+          }
+        ]
+      }
+    ]
+  },
+  "changes": [
+    {
+      "address": "aws_s3_bucket.audit_logs",
+      "type": "aws_s3_bucket",
+      "provider": "registry.terraform.io/hashicorp/aws",
+      "action": "destroy",
+      "action_reason": "delete_because_no_resource_config",
+      "category": "storage",
+      "stateful": true,
+      "dangerous": true
+    },
+    {
+      "address": "aws_s3_bucket_lifecycle_configuration.audit_logs",
+      "type": "aws_s3_bucket_lifecycle_configuration",
+      "provider": "registry.terraform.io/hashicorp/aws",
+      "action": "destroy",
+      "action_reason": "delete_because_no_resource_config",
+      "category": "storage",
+      "dangerous": true
+    },
+    {
+      "address": "aws_s3_bucket_public_access_block.audit_logs",
+      "type": "aws_s3_bucket_public_access_block",
+      "provider": "registry.terraform.io/hashicorp/aws",
+      "action": "destroy",
+      "action_reason": "delete_because_no_resource_config",
+      "category": "storage",
+      "dangerous": true
+    },
+    {
+      "address": "aws_s3_bucket_server_side_encryption_configuration.audit_logs",
+      "type": "aws_s3_bucket_server_side_encryption_configuration",
+      "provider": "registry.terraform.io/hashicorp/aws",
+      "action": "destroy",
+      "action_reason": "delete_because_no_resource_config",
+      "category": "storage",
+      "dangerous": true
+    },
+    {
+      "address": "aws_s3_bucket_versioning.audit_logs",
+      "type": "aws_s3_bucket_versioning",
+      "provider": "registry.terraform.io/hashicorp/aws",
+      "action": "destroy",
+      "action_reason": "delete_because_no_resource_config",
+      "category": "storage",
+      "dangerous": true
+    }
+  ]
+}

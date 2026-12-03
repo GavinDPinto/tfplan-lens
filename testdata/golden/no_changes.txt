@@ -1,0 +1,8 @@
+Terraform plan summary (Terraform 1.9.5)
+
+  + 0 to create   ~ 0 to update   -/+ 0 to replace   - 0 to destroy
+
+Risk: LOW
+  LOW    No changes
+
+No changes. Your infrastructure matches the configuration.

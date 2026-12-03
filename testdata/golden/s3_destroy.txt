@@ -1,0 +1,19 @@
+Terraform plan summary (Terraform 1.9.5)
+
+  + 0 to create   ~ 0 to update   -/+ 0 to replace   - 5 to destroy
+
+Risk: HIGH
+  HIGH   Stateful storage destroyed — data will be permanently lost
+         • aws_s3_bucket.audit_logs (force_destroy = true deletes all objects)
+  HIGH   Storage resource destroyed
+         • aws_s3_bucket_lifecycle_configuration.audit_logs
+         • aws_s3_bucket_public_access_block.audit_logs
+         • aws_s3_bucket_server_side_encryption_configuration.audit_logs
+         • aws_s3_bucket_versioning.audit_logs
+
+DESTROY (5)
+    - aws_s3_bucket.audit_logs  [storage]
+    - aws_s3_bucket_lifecycle_configuration.audit_logs  [storage]
+    - aws_s3_bucket_public_access_block.audit_logs  [storage]
+    - aws_s3_bucket_server_side_encryption_configuration.audit_logs  [storage]
+    - aws_s3_bucket_versioning.audit_logs  [storage]

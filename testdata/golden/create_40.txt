@@ -1,0 +1,57 @@
+Terraform plan summary (Terraform 1.9.5)
+
+  + 40 to create   ~ 0 to update   -/+ 0 to replace   - 0 to destroy
+
+Risk: MEDIUM
+  MEDIUM Ingress opened to the internet on HTTP/HTTPS
+         • module.app.aws_security_group.alb (tcp port 443 from 0.0.0.0/0, ::/0)
+  LOW    IAM resource created
+         • module.app.aws_iam_role.task_execution
+         • module.app.aws_iam_role_policy_attachment.task_execution
+  LOW    DNS resource created
+         • module.app.aws_route53_record.app
+  LOW    Security group / firewall resource created
+         • module.app.aws_security_group.alb
+         • module.app.aws_security_group.service
+
+CREATE (40)
+    + module.app.aws_cloudwatch_log_group.this
+    + module.app.aws_ecs_cluster.this
+    + module.app.aws_ecs_service.this
+    + module.app.aws_ecs_task_definition.this
+    + module.app.aws_iam_role.task_execution  [IAM]
+    + module.app.aws_iam_role_policy_attachment.task_execution  [IAM]
+    + module.app.aws_lb.this
+    + module.app.aws_lb_listener.https
+    + module.app.aws_lb_target_group.this
+    + module.app.aws_route53_record.app  [DNS]
+    + module.app.aws_security_group.alb  [security group / firewall]
+    + module.app.aws_security_group.service  [security group / firewall]
+    + module.network.aws_eip.nat[0]
+    + module.network.aws_eip.nat[1]
+    + module.network.aws_eip.nat[2]
+    + module.network.aws_internet_gateway.this
+    + module.network.aws_nat_gateway.this[0]
+    + module.network.aws_nat_gateway.this[1]
+    + module.network.aws_nat_gateway.this[2]
+    + module.network.aws_route.private_nat[0]
+    + module.network.aws_route.private_nat[1]
+    + module.network.aws_route.private_nat[2]
+    + module.network.aws_route.public_internet
+    + module.network.aws_route_table.private[0]
+    + module.network.aws_route_table.private[1]
+    + module.network.aws_route_table.private[2]
+    + module.network.aws_route_table.public
+    + module.network.aws_route_table_association.private[0]
+    + module.network.aws_route_table_association.private[1]
+    + module.network.aws_route_table_association.private[2]
+    + module.network.aws_route_table_association.public[0]
+    + module.network.aws_route_table_association.public[1]
+    + module.network.aws_route_table_association.public[2]
+    + module.network.aws_subnet.private[0]
+    + module.network.aws_subnet.private[1]
+    + module.network.aws_subnet.private[2]
+    + module.network.aws_subnet.public[0]
+    + module.network.aws_subnet.public[1]
+    + module.network.aws_subnet.public[2]
+    + module.network.aws_vpc.this

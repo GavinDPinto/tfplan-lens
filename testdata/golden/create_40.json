@@ -1,0 +1,348 @@
+{
+  "tool": "tfplan-lens",
+  "version": "v0.0.0-test",
+  "terraform_version": "1.9.5",
+  "format_version": "1.2",
+  "summary": {
+    "create": 40,
+    "update": 0,
+    "replace": 0,
+    "destroy": 0,
+    "total": 40
+  },
+  "risk": {
+    "level": "medium",
+    "reasons": [
+      {
+        "severity": "medium",
+        "message": "Ingress opened to the internet on HTTP/HTTPS",
+        "resources": [
+          {
+            "address": "module.app.aws_security_group.alb",
+            "detail": "tcp port 443 from 0.0.0.0/0, ::/0"
+          }
+        ]
+      },
+      {
+        "severity": "low",
+        "message": "IAM resource created",
+        "resources": [
+          {
+            "address": "module.app.aws_iam_role.task_execution"
+          },
+          {
+            "address": "module.app.aws_iam_role_policy_attachment.task_execution"
+          }
+        ]
+      },
+      {
+        "severity": "low",
+        "message": "DNS resource created",
+        "resources": [
+          {
+            "address": "module.app.aws_route53_record.app"
+          }
+        ]
+      },
+      {
+        "severity": "low",
+        "message": "Security group / firewall resource created",
+        "resources": [
+          {
+            "address": "module.app.aws_security_group.alb"
+          },
+          {
+            "address": "module.app.aws_security_group.service"
+          }
+        ]
+      }
+    ]
+  },
+  "changes": [
+    {
+      "address": "module.app.aws_cloudwatch_log_group.this",
+      "type": "aws_cloudwatch_log_group",
+      "provider": "registry.terraform.io/hashicorp/aws",
+      "action": "create",
+      "dangerous": false
+    },
+    {
+      "address": "module.app.aws_ecs_cluster.this",
+      "type": "aws_ecs_cluster",
+      "provider": "registry.terraform.io/hashicorp/aws",
+      "action": "create",
+      "dangerous": false
+    },
+    {
+      "address": "module.app.aws_ecs_service.this",
+      "type": "aws_ecs_service",
+      "provider": "registry.terraform.io/hashicorp/aws",
+      "action": "create",
+      "dangerous": false
+    },
+    {
+      "address": "module.app.aws_ecs_task_definition.this",
+      "type": "aws_ecs_task_definition",
+      "provider": "registry.terraform.io/hashicorp/aws",
+      "action": "create",
+      "dangerous": false
+    },
+    {
+      "address": "module.app.aws_iam_role.task_execution",
+      "type": "aws_iam_role",
+      "provider": "registry.terraform.io/hashicorp/aws",
+      "action": "create",
+      "category": "iam",
+      "dangerous": true
+    },
+    {
+      "address": "module.app.aws_iam_role_policy_attachment.task_execution",
+      "type": "aws_iam_role_policy_attachment",
+      "provider": "registry.terraform.io/hashicorp/aws",
+      "action": "create",
+      "category": "iam",
+      "dangerous": true
+    },
+    {
+      "address": "module.app.aws_lb.this",
+      "type": "aws_lb",
+      "provider": "registry.terraform.io/hashicorp/aws",
+      "action": "create",
+      "dangerous": false
+    },
+    {
+      "address": "module.app.aws_lb_listener.https",
+      "type": "aws_lb_listener",
+      "provider": "registry.terraform.io/hashicorp/aws",
+      "action": "create",
+      "dangerous": false
+    },
+    {
+      "address": "module.app.aws_lb_target_group.this",
+      "type": "aws_lb_target_group",
+      "provider": "registry.terraform.io/hashicorp/aws",
+      "action": "create",
+      "dangerous": false
+    },
+    {
+      "address": "module.app.aws_route53_record.app",
+      "type": "aws_route53_record",
+      "provider": "registry.terraform.io/hashicorp/aws",
+      "action": "create",
+      "category": "dns",
+      "dangerous": true
+    },
+    {
+      "address": "module.app.aws_security_group.alb",
+      "type": "aws_security_group",
+      "provider": "registry.terraform.io/hashicorp/aws",
+      "action": "create",
+      "category": "network-security",
+      "dangerous": true
+    },
+    {
+      "address": "module.app.aws_security_group.service",
+      "type": "aws_security_group",
+      "provider": "registry.terraform.io/hashicorp/aws",
+      "action": "create",
+      "category": "network-security",
+      "dangerous": true
+    },
+    {
+      "address": "module.network.aws_eip.nat[0]",
+      "type": "aws_eip",
+      "provider": "registry.terraform.io/hashicorp/aws",
+      "action": "create",
+      "dangerous": false
+    },
+    {
+      "address": "module.network.aws_eip.nat[1]",
+      "type": "aws_eip",
+      "provider": "registry.terraform.io/hashicorp/aws",
+      "action": "create",
+      "dangerous": false
+    },
+    {
+      "address": "module.network.aws_eip.nat[2]",
+      "type": "aws_eip",
+      "provider": "registry.terraform.io/hashicorp/aws",
+      "action": "create",
+      "dangerous": false
+    },
+    {
+      "address": "module.network.aws_internet_gateway.this",
+      "type": "aws_internet_gateway",
+      "provider": "registry.terraform.io/hashicorp/aws",
+      "action": "create",
+      "dangerous": false
+    },
+    {
+      "address": "module.network.aws_nat_gateway.this[0]",
+      "type": "aws_nat_gateway",
+      "provider": "registry.terraform.io/hashicorp/aws",
+      "action": "create",
+      "dangerous": false
+    },
+    {
+      "address": "module.network.aws_nat_gateway.this[1]",
+      "type": "aws_nat_gateway",
+      "provider": "registry.terraform.io/hashicorp/aws",
+      "action": "create",
+      "dangerous": false
+    },
+    {
+      "address": "module.network.aws_nat_gateway.this[2]",
+      "type": "aws_nat_gateway",
+      "provider": "registry.terraform.io/hashicorp/aws",
+      "action": "create",
+      "dangerous": false
+    },
+    {
+      "address": "module.network.aws_route.private_nat[0]",
+      "type": "aws_route",
+      "provider": "registry.terraform.io/hashicorp/aws",
+      "action": "create",
+      "dangerous": false
+    },
+    {
+      "address": "module.network.aws_route.private_nat[1]",
+      "type": "aws_route",
+      "provider": "registry.terraform.io/hashicorp/aws",
+      "action": "create",
+      "dangerous": false
+    },
+    {
+      "address": "module.network.aws_route.private_nat[2]",
+      "type": "aws_route",
+      "provider": "registry.terraform.io/hashicorp/aws",
+      "action": "create",
+      "dangerous": false
+    },
+    {
+      "address": "module.network.aws_route.public_internet",
+      "type": "aws_route",
+      "provider": "registry.terraform.io/hashicorp/aws",
+      "action": "create",
+      "dangerous": false
+    },
+    {
+      "address": "module.network.aws_route_table.private[0]",
+      "type": "aws_route_table",
+      "provider": "registry.terraform.io/hashicorp/aws",
+      "action": "create",
+      "dangerous": false
+    },
+    {
+      "address": "module.network.aws_route_table.private[1]",
+      "type": "aws_route_table",
+      "provider": "registry.terraform.io/hashicorp/aws",
+      "action": "create",
+      "dangerous": false
+    },
+    {
+      "address": "module.network.aws_route_table.private[2]",
+      "type": "aws_route_table",
+      "provider": "registry.terraform.io/hashicorp/aws",
+      "action": "create",
+      "dangerous": false
+    },
+    {
+      "address": "module.network.aws_route_table.public",
+      "type": "aws_route_table",
+      "provider": "registry.terraform.io/hashicorp/aws",
+      "action": "create",
+      "dangerous": false
+    },
+    {
+      "address": "module.network.aws_route_table_association.private[0]",
+      "type": "aws_route_table_association",
+      "provider": "registry.terraform.io/hashicorp/aws",
+      "action": "create",
+      "dangerous": false
+    },
+    {
+      "address": "module.network.aws_route_table_association.private[1]",
+      "type": "aws_route_table_association",
+      "provider": "registry.terraform.io/hashicorp/aws",
+      "action": "create",
+      "dangerous": false
+    },
+    {
+      "address": "module.network.aws_route_table_association.private[2]",
+      "type": "aws_route_table_association",
+      "provider": "registry.terraform.io/hashicorp/aws",
+      "action": "create",
+      "dangerous": false
+    },
+    {
+      "address": "module.network.aws_route_table_association.public[0]",
+      "type": "aws_route_table_association",
+      "provider": "registry.terraform.io/hashicorp/aws",
+      "action": "create",
+      "dangerous": false
+    },
+    {
+      "address": "module.network.aws_route_table_association.public[1]",
+      "type": "aws_route_table_association",
+      "provider": "registry.terraform.io/hashicorp/aws",
+      "action": "create",
+      "dangerous": false
+    },
+    {
+      "address": "module.network.aws_route_table_association.public[2]",
+      "type": "aws_route_table_association",
+      "provider": "registry.terraform.io/hashicorp/aws",
+      "action": "create",
+      "dangerous": false
+    },
+    {
+      "address": "module.network.aws_subnet.private[0]",
+      "type": "aws_subnet",
+      "provider": "registry.terraform.io/hashicorp/aws",
+      "action": "create",
+      "dangerous": false
+    },
+    {
+      "address": "module.network.aws_subnet.private[1]",
+      "type": "aws_subnet",
+      "provider": "registry.terraform.io/hashicorp/aws",
+      "action": "create",
+      "dangerous": false
+    },
+    {
+      "address": "module.network.aws_subnet.private[2]",
+      "type": "aws_subnet",
+      "provider": "registry.terraform.io/hashicorp/aws",
+      "action": "create",
+      "dangerous": false
+    },
+    {
+      "address": "module.network.aws_subnet.public[0]",
+      "type": "aws_subnet",
+      "provider": "registry.terraform.io/hashicorp/aws",
+      "action": "create",
+      "dangerous": false
+    },
+    {
+      "address": "module.network.aws_subnet.public[1]",
+      "type": "aws_subnet",
+      "provider": "registry.terraform.io/hashicorp/aws",
+      "action": "create",
+      "dangerous": false
+    },
+    {
+      "address": "module.network.aws_subnet.public[2]",
+      "type": "aws_subnet",
+      "provider": "registry.terraform.io/hashicorp/aws",
+      "action": "create",
+      "dangerous": false
+    },
+    {
+      "address": "module.network.aws_vpc.this",
+      "type": "aws_vpc",
+      "provider": "registry.terraform.io/hashicorp/aws",
+      "action": "create",
+      "dangerous": false
+    }
+  ]
+}

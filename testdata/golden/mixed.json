@@ -1,0 +1,257 @@
+{
+  "tool": "tfplan-lens",
+  "version": "v0.0.0-test",
+  "terraform_version": "1.9.5",
+  "format_version": "1.2",
+  "summary": {
+    "create": 3,
+    "update": 4,
+    "replace": 2,
+    "destroy": 1,
+    "forget": 1,
+    "total": 11
+  },
+  "risk": {
+    "level": "high",
+    "reasons": [
+      {
+        "severity": "high",
+        "message": "Deletion protection disabled",
+        "resources": [
+          {
+            "address": "aws_dynamodb_table.sessions",
+            "detail": "deletion_protection_enabled = false"
+          }
+        ]
+      },
+      {
+        "severity": "medium",
+        "message": "Resource destroyed",
+        "resources": [
+          {
+            "address": "aws_instance.legacy"
+          }
+        ]
+      },
+      {
+        "severity": "medium",
+        "message": "Resource replaced",
+        "resources": [
+          {
+            "address": "aws_instance.worker[\"blue\"]",
+            "detail": "requested with -replace"
+          },
+          {
+            "address": "module.app.aws_ecs_task_definition.api",
+            "detail": "forced by container_definitions"
+          }
+        ]
+      },
+      {
+        "severity": "medium",
+        "message": "Database resource modified",
+        "resources": [
+          {
+            "address": "aws_dynamodb_table.sessions",
+            "detail": "changes deletion_protection_enabled, point_in_time_recovery"
+          }
+        ]
+      },
+      {
+        "severity": "medium",
+        "message": "KMS / secrets resource modified",
+        "resources": [
+          {
+            "address": "aws_kms_key.app",
+            "detail": "changes enable_key_rotation"
+          }
+        ]
+      },
+      {
+        "severity": "medium",
+        "message": "Removed from state without being destroyed (forget)",
+        "resources": [
+          {
+            "address": "aws_ssm_parameter.feature_flags"
+          }
+        ]
+      }
+    ]
+  },
+  "changes": [
+    {
+      "address": "aws_instance.legacy",
+      "type": "aws_instance",
+      "provider": "registry.terraform.io/hashicorp/aws",
+      "action": "destroy",
+      "deposed": "a1b2c3d4",
+      "dangerous": true
+    },
+    {
+      "address": "aws_instance.worker[\"blue\"]",
+      "type": "aws_instance",
+      "provider": "registry.terraform.io/hashicorp/aws",
+      "action": "replace",
+      "action_reason": "replace_by_request",
+      "dangerous": true,
+      "hidden_computed": 3
+    },
+    {
+      "address": "module.app.aws_ecs_task_definition.api",
+      "type": "aws_ecs_task_definition",
+      "provider": "registry.terraform.io/hashicorp/aws",
+      "action": "replace",
+      "action_reason": "replace_because_cannot_update",
+      "create_before_destroy": true,
+      "dangerous": true,
+      "forced_by": [
+        "container_definitions"
+      ],
+      "attributes": [
+        {
+          "path": "container_definitions[0].environment[0].value",
+          "before": "false",
+          "after": "true",
+          "forces_replacement": true
+        },
+        {
+          "path": "container_definitions[0].image",
+          "before": "123456789012.dkr.ecr.us-east-1.amazonaws.com/api:1.4.2",
+          "after": "123456789012.dkr.ecr.us-east-1.amazonaws.com/api:1.5.0",
+          "forces_replacement": true
+        }
+      ],
+      "hidden_computed": 4
+    },
+    {
+      "address": "aws_dynamodb_table.sessions",
+      "type": "aws_dynamodb_table",
+      "provider": "registry.terraform.io/hashicorp/aws",
+      "action": "update",
+      "category": "database",
+      "stateful": true,
+      "dangerous": true,
+      "attributes": [
+        {
+          "path": "deletion_protection_enabled",
+          "before": true,
+          "after": false
+        },
+        {
+          "path": "point_in_time_recovery[0].enabled",
+          "before": true,
+          "after": false
+        }
+      ]
+    },
+    {
+      "address": "aws_kms_key.app",
+      "type": "aws_kms_key",
+      "provider": "registry.terraform.io/hashicorp/aws",
+      "action": "update",
+      "category": "encryption",
+      "stateful": true,
+      "dangerous": true,
+      "attributes": [
+        {
+          "path": "enable_key_rotation",
+          "before": false,
+          "after": true
+        }
+      ]
+    },
+    {
+      "address": "aws_lambda_function.thumbnailer",
+      "type": "aws_lambda_function",
+      "provider": "registry.terraform.io/hashicorp/aws",
+      "action": "update",
+      "dangerous": false,
+      "attributes": [
+        {
+          "path": "architectures",
+          "before": [
+            "x86_64"
+          ],
+          "after": [
+            "arm64"
+          ]
+        },
+        {
+          "path": "environment[0].variables.API_TOKEN",
+          "before": "(sensitive)",
+          "after": "(sensitive)",
+          "sensitive": true
+        },
+        {
+          "path": "memory_size",
+          "before": 512,
+          "after": 1024
+        },
+        {
+          "path": "runtime",
+          "before": "nodejs18.x",
+          "after": "nodejs20.x"
+        },
+        {
+          "path": "tags.cost-center",
+          "before": null,
+          "after": "cc-1042"
+        },
+        {
+          "path": "tags_all.cost-center",
+          "before": null,
+          "after": "cc-1042"
+        }
+      ]
+    },
+    {
+      "address": "module.app.aws_ecs_service.api",
+      "type": "aws_ecs_service",
+      "provider": "registry.terraform.io/hashicorp/aws",
+      "action": "update",
+      "dangerous": false,
+      "attributes": [
+        {
+          "path": "desired_count",
+          "before": 4,
+          "after": 6
+        },
+        {
+          "path": "task_definition",
+          "before": "arn:aws:ecs:us-east-1:123456789012:task-definition/api:41",
+          "after": "(known after apply)",
+          "unknown": true
+        }
+      ]
+    },
+    {
+      "address": "aws_ssm_parameter.feature_flags",
+      "type": "aws_ssm_parameter",
+      "provider": "registry.terraform.io/hashicorp/aws",
+      "action": "forget",
+      "action_reason": "delete_because_no_resource_config",
+      "dangerous": false
+    },
+    {
+      "address": "aws_cloudwatch_log_group.thumbnailer",
+      "type": "aws_cloudwatch_log_group",
+      "provider": "registry.terraform.io/hashicorp/aws",
+      "action": "create",
+      "dangerous": false
+    },
+    {
+      "address": "module.monitoring.aws_cloudwatch_metric_alarm.api_5xx",
+      "type": "aws_cloudwatch_metric_alarm",
+      "provider": "registry.terraform.io/hashicorp/aws",
+      "action": "create",
+      "dangerous": false
+    },
+    {
+      "address": "module.monitoring.aws_cloudwatch_metric_alarm.api_latency",
+      "type": "aws_cloudwatch_metric_alarm",
+      "provider": "registry.terraform.io/hashicorp/aws",
+      "action": "create",
+      "dangerous": false
+    }
+  ]
+}

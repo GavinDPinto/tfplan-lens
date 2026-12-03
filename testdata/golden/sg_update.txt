@@ -1,0 +1,41 @@
+Terraform plan summary (Terraform 1.9.5)
+
+  + 1 to create   ~ 2 to update   -/+ 0 to replace   - 1 to destroy
+
+Risk: HIGH
+  HIGH   Security group / firewall resource destroyed
+         • aws_security_group_rule.legacy_office_ssh
+  HIGH   Ingress opened to the internet on non-web ports
+         • aws_security_group.bastion (tcp port 22 from 0.0.0.0/0)
+  MEDIUM Security group / firewall resource modified
+         • aws_security_group.bastion (changes ingress, tags, tags_all)
+         • aws_security_group.web_alb (changes ingress)
+  MEDIUM Ingress opened to the internet on HTTP/HTTPS
+         • aws_security_group.web_alb (tcp port 443 from 0.0.0.0/0, ::/0)
+  LOW    Security group / firewall resource created
+         • aws_vpc_security_group_ingress_rule.app_from_alb
+
+DESTROY (1)
+    - aws_security_group_rule.legacy_office_ssh  [security group / firewall]
+
+UPDATE (2)
+    ~ aws_security_group.bastion  [security group / firewall]
+        + ingress[0].cidr_blocks = ["0.0.0.0/0"]
+        + ingress[0].description = "Temporary vendor SSH access"
+        + ingress[0].from_port = 22
+        + ingress[0].protocol = "tcp"
+        + ingress[0].self = false
+        + ingress[0].to_port = 22
+        + tags.Owner = "platform-team"
+        + tags_all.Owner = "platform-team"
+    ~ aws_security_group.web_alb  [security group / firewall]
+        + ingress[0].cidr_blocks = ["0.0.0.0/0"]
+        + ingress[0].description = "HTTPS"
+        + ingress[0].from_port = 443
+        + ingress[0].ipv6_cidr_blocks = ["::/0"]
+        + ingress[0].protocol = "tcp"
+        + ingress[0].self = false
+        + ingress[0].to_port = 443
+
+CREATE (1)
+    + aws_vpc_security_group_ingress_rule.app_from_alb  [security group / firewall]
