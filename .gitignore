@@ -1,0 +1,7 @@
+/bin/
+/dist/
+/tfplan-lens
+*.exe
+coverage.out
+*.tfplan
+plan.out
