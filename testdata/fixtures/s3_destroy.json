@@ -1,0 +1,232 @@
+{
+  "format_version": "1.2",
+  "terraform_version": "1.9.5",
+  "planned_values": {
+    "root_module": {}
+  },
+  "resource_changes": [
+    {
+      "address": "data.aws_iam_policy_document.audit_read",
+      "mode": "data",
+      "type": "aws_iam_policy_document",
+      "name": "audit_read",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "read"
+        ],
+        "before": null,
+        "after": {
+          "json": null
+        },
+        "after_unknown": {
+          "json": true
+        },
+        "before_sensitive": false,
+        "after_sensitive": {}
+      },
+      "action_reason": "read_because_dependency_pending"
+    },
+    {
+      "address": "aws_s3_bucket.assets",
+      "mode": "managed",
+      "type": "aws_s3_bucket",
+      "name": "assets",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "no-op"
+        ],
+        "before": {
+          "bucket": "acme-static-assets-prod",
+          "force_destroy": false
+        },
+        "after": {
+          "bucket": "acme-static-assets-prod",
+          "force_destroy": false
+        },
+        "after_unknown": {},
+        "before_sensitive": {},
+        "after_sensitive": {}
+      }
+    },
+    {
+      "address": "aws_s3_bucket.audit_logs",
+      "mode": "managed",
+      "type": "aws_s3_bucket",
+      "name": "audit_logs",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "delete"
+        ],
+        "before": {
+          "arn": "arn:aws:s3:::acme-audit-logs-prod",
+          "bucket": "acme-audit-logs-prod",
+          "bucket_domain_name": "acme-audit-logs-prod.s3.amazonaws.com",
+          "force_destroy": true,
+          "id": "acme-audit-logs-prod",
+          "object_lock_enabled": false,
+          "region": "us-east-1",
+          "tags": {
+            "Compliance": "sox",
+            "Environment": "production"
+          },
+          "tags_all": {
+            "Compliance": "sox",
+            "Environment": "production",
+            "ManagedBy": "terraform"
+          }
+        },
+        "after": null,
+        "after_unknown": false,
+        "before_sensitive": {
+          "tags": {},
+          "tags_all": {}
+        },
+        "after_sensitive": false
+      },
+      "action_reason": "delete_because_no_resource_config"
+    },
+    {
+      "address": "aws_s3_bucket_lifecycle_configuration.audit_logs",
+      "mode": "managed",
+      "type": "aws_s3_bucket_lifecycle_configuration",
+      "name": "audit_logs",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "delete"
+        ],
+        "before": {
+          "bucket": "acme-audit-logs-prod",
+          "id": "acme-audit-logs-prod",
+          "rule": [
+            {
+              "id": "glacier-after-90d",
+              "status": "Enabled",
+              "transition": [
+                {
+                  "days": 90,
+                  "storage_class": "GLACIER"
+                }
+              ],
+              "expiration": [
+                {
+                  "days": 2555
+                }
+              ]
+            }
+          ]
+        },
+        "after": null,
+        "after_unknown": false,
+        "before_sensitive": {},
+        "after_sensitive": false
+      },
+      "action_reason": "delete_because_no_resource_config"
+    },
+    {
+      "address": "aws_s3_bucket_public_access_block.audit_logs",
+      "mode": "managed",
+      "type": "aws_s3_bucket_public_access_block",
+      "name": "audit_logs",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "delete"
+        ],
+        "before": {
+          "block_public_acls": true,
+          "block_public_policy": true,
+          "bucket": "acme-audit-logs-prod",
+          "id": "acme-audit-logs-prod",
+          "ignore_public_acls": true,
+          "restrict_public_buckets": true
+        },
+        "after": null,
+        "after_unknown": false,
+        "before_sensitive": {},
+        "after_sensitive": false
+      },
+      "action_reason": "delete_because_no_resource_config"
+    },
+    {
+      "address": "aws_s3_bucket_server_side_encryption_configuration.audit_logs",
+      "mode": "managed",
+      "type": "aws_s3_bucket_server_side_encryption_configuration",
+      "name": "audit_logs",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "delete"
+        ],
+        "before": {
+          "bucket": "acme-audit-logs-prod",
+          "id": "acme-audit-logs-prod",
+          "rule": [
+            {
+              "apply_server_side_encryption_by_default": [
+                {
+                  "kms_master_key_id": "",
+                  "sse_algorithm": "AES256"
+                }
+              ],
+              "bucket_key_enabled": false
+            }
+          ]
+        },
+        "after": null,
+        "after_unknown": false,
+        "before_sensitive": {},
+        "after_sensitive": false
+      },
+      "action_reason": "delete_because_no_resource_config"
+    },
+    {
+      "address": "aws_s3_bucket_versioning.audit_logs",
+      "mode": "managed",
+      "type": "aws_s3_bucket_versioning",
+      "name": "audit_logs",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "delete"
+        ],
+        "before": {
+          "bucket": "acme-audit-logs-prod",
+          "id": "acme-audit-logs-prod",
+          "versioning_configuration": [
+            {
+              "mfa_delete": "",
+              "status": "Enabled"
+            }
+          ]
+        },
+        "after": null,
+        "after_unknown": false,
+        "before_sensitive": {},
+        "after_sensitive": false
+      },
+      "action_reason": "delete_because_no_resource_config"
+    }
+  ],
+  "configuration": {
+    "provider_config": {
+      "aws": {
+        "name": "aws",
+        "full_name": "registry.terraform.io/hashicorp/aws",
+        "expressions": {
+          "region": {
+            "constant_value": "us-east-1"
+          }
+        }
+      }
+    },
+    "root_module": {}
+  },
+  "timestamp": "2026-11-04T18:22:41Z",
+  "applyable": true,
+  "complete": true,
+  "errored": false
+}

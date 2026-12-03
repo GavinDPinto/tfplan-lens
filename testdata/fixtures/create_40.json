@@ -1,0 +1,1431 @@
+{
+  "format_version": "1.2",
+  "terraform_version": "1.9.5",
+  "planned_values": {
+    "root_module": {}
+  },
+  "resource_changes": [
+    {
+      "address": "module.network.aws_vpc.this",
+      "module_address": "module.network",
+      "mode": "managed",
+      "type": "aws_vpc",
+      "name": "this",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "assign_generated_ipv6_cidr_block": null,
+          "cidr_block": "10.40.0.0/16",
+          "enable_dns_hostnames": true,
+          "enable_dns_support": true,
+          "instance_tenancy": "default",
+          "tags": {
+            "Environment": "staging",
+            "Name": "staging"
+          },
+          "tags_all": {
+            "Environment": "staging",
+            "Name": "staging"
+          }
+        },
+        "after_unknown": {
+          "arn": true,
+          "default_network_acl_id": true,
+          "default_route_table_id": true,
+          "default_security_group_id": true,
+          "id": true,
+          "main_route_table_id": true,
+          "owner_id": true
+        },
+        "before_sensitive": false,
+        "after_sensitive": {}
+      }
+    },
+    {
+      "address": "module.network.aws_internet_gateway.this",
+      "module_address": "module.network",
+      "mode": "managed",
+      "type": "aws_internet_gateway",
+      "name": "this",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "tags": {
+            "Environment": "staging",
+            "Name": "staging"
+          },
+          "tags_all": {
+            "Environment": "staging",
+            "Name": "staging"
+          }
+        },
+        "after_unknown": {
+          "arn": true,
+          "id": true,
+          "owner_id": true,
+          "vpc_id": true
+        },
+        "before_sensitive": false,
+        "after_sensitive": {}
+      }
+    },
+    {
+      "address": "module.network.aws_subnet.public[0]",
+      "module_address": "module.network",
+      "mode": "managed",
+      "type": "aws_subnet",
+      "name": "public",
+      "index": 0,
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "availability_zone": "us-east-1a",
+          "cidr_block": "10.40.0.0/24",
+          "map_public_ip_on_launch": true,
+          "tags": {
+            "Environment": "staging",
+            "Name": "staging-public-us-east-1a"
+          },
+          "tags_all": {
+            "Environment": "staging",
+            "Name": "staging-public-us-east-1a"
+          }
+        },
+        "after_unknown": {
+          "arn": true,
+          "id": true,
+          "owner_id": true,
+          "vpc_id": true
+        },
+        "before_sensitive": false,
+        "after_sensitive": {}
+      }
+    },
+    {
+      "address": "module.network.aws_subnet.public[1]",
+      "module_address": "module.network",
+      "mode": "managed",
+      "type": "aws_subnet",
+      "name": "public",
+      "index": 1,
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "availability_zone": "us-east-1b",
+          "cidr_block": "10.40.1.0/24",
+          "map_public_ip_on_launch": true,
+          "tags": {
+            "Environment": "staging",
+            "Name": "staging-public-us-east-1b"
+          },
+          "tags_all": {
+            "Environment": "staging",
+            "Name": "staging-public-us-east-1b"
+          }
+        },
+        "after_unknown": {
+          "arn": true,
+          "id": true,
+          "owner_id": true,
+          "vpc_id": true
+        },
+        "before_sensitive": false,
+        "after_sensitive": {}
+      }
+    },
+    {
+      "address": "module.network.aws_subnet.public[2]",
+      "module_address": "module.network",
+      "mode": "managed",
+      "type": "aws_subnet",
+      "name": "public",
+      "index": 2,
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "availability_zone": "us-east-1c",
+          "cidr_block": "10.40.2.0/24",
+          "map_public_ip_on_launch": true,
+          "tags": {
+            "Environment": "staging",
+            "Name": "staging-public-us-east-1c"
+          },
+          "tags_all": {
+            "Environment": "staging",
+            "Name": "staging-public-us-east-1c"
+          }
+        },
+        "after_unknown": {
+          "arn": true,
+          "id": true,
+          "owner_id": true,
+          "vpc_id": true
+        },
+        "before_sensitive": false,
+        "after_sensitive": {}
+      }
+    },
+    {
+      "address": "module.network.aws_subnet.private[0]",
+      "module_address": "module.network",
+      "mode": "managed",
+      "type": "aws_subnet",
+      "name": "private",
+      "index": 0,
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "availability_zone": "us-east-1a",
+          "cidr_block": "10.40.10.0/24",
+          "map_public_ip_on_launch": false,
+          "tags": {
+            "Environment": "staging",
+            "Name": "staging-private-us-east-1a"
+          },
+          "tags_all": {
+            "Environment": "staging",
+            "Name": "staging-private-us-east-1a"
+          }
+        },
+        "after_unknown": {
+          "arn": true,
+          "id": true,
+          "owner_id": true,
+          "vpc_id": true
+        },
+        "before_sensitive": false,
+        "after_sensitive": {}
+      }
+    },
+    {
+      "address": "module.network.aws_subnet.private[1]",
+      "module_address": "module.network",
+      "mode": "managed",
+      "type": "aws_subnet",
+      "name": "private",
+      "index": 1,
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "availability_zone": "us-east-1b",
+          "cidr_block": "10.40.11.0/24",
+          "map_public_ip_on_launch": false,
+          "tags": {
+            "Environment": "staging",
+            "Name": "staging-private-us-east-1b"
+          },
+          "tags_all": {
+            "Environment": "staging",
+            "Name": "staging-private-us-east-1b"
+          }
+        },
+        "after_unknown": {
+          "arn": true,
+          "id": true,
+          "owner_id": true,
+          "vpc_id": true
+        },
+        "before_sensitive": false,
+        "after_sensitive": {}
+      }
+    },
+    {
+      "address": "module.network.aws_subnet.private[2]",
+      "module_address": "module.network",
+      "mode": "managed",
+      "type": "aws_subnet",
+      "name": "private",
+      "index": 2,
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "availability_zone": "us-east-1c",
+          "cidr_block": "10.40.12.0/24",
+          "map_public_ip_on_launch": false,
+          "tags": {
+            "Environment": "staging",
+            "Name": "staging-private-us-east-1c"
+          },
+          "tags_all": {
+            "Environment": "staging",
+            "Name": "staging-private-us-east-1c"
+          }
+        },
+        "after_unknown": {
+          "arn": true,
+          "id": true,
+          "owner_id": true,
+          "vpc_id": true
+        },
+        "before_sensitive": false,
+        "after_sensitive": {}
+      }
+    },
+    {
+      "address": "module.network.aws_eip.nat[0]",
+      "module_address": "module.network",
+      "mode": "managed",
+      "type": "aws_eip",
+      "name": "nat",
+      "index": 0,
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "domain": "vpc",
+          "tags": {
+            "Environment": "staging",
+            "Name": "staging-nat-us-east-1a"
+          },
+          "tags_all": {
+            "Environment": "staging",
+            "Name": "staging-nat-us-east-1a"
+          }
+        },
+        "after_unknown": {
+          "allocation_id": true,
+          "arn": true,
+          "id": true,
+          "public_dns": true,
+          "public_ip": true
+        },
+        "before_sensitive": false,
+        "after_sensitive": {}
+      }
+    },
+    {
+      "address": "module.network.aws_eip.nat[1]",
+      "module_address": "module.network",
+      "mode": "managed",
+      "type": "aws_eip",
+      "name": "nat",
+      "index": 1,
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "domain": "vpc",
+          "tags": {
+            "Environment": "staging",
+            "Name": "staging-nat-us-east-1b"
+          },
+          "tags_all": {
+            "Environment": "staging",
+            "Name": "staging-nat-us-east-1b"
+          }
+        },
+        "after_unknown": {
+          "allocation_id": true,
+          "arn": true,
+          "id": true,
+          "public_dns": true,
+          "public_ip": true
+        },
+        "before_sensitive": false,
+        "after_sensitive": {}
+      }
+    },
+    {
+      "address": "module.network.aws_eip.nat[2]",
+      "module_address": "module.network",
+      "mode": "managed",
+      "type": "aws_eip",
+      "name": "nat",
+      "index": 2,
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "domain": "vpc",
+          "tags": {
+            "Environment": "staging",
+            "Name": "staging-nat-us-east-1c"
+          },
+          "tags_all": {
+            "Environment": "staging",
+            "Name": "staging-nat-us-east-1c"
+          }
+        },
+        "after_unknown": {
+          "allocation_id": true,
+          "arn": true,
+          "id": true,
+          "public_dns": true,
+          "public_ip": true
+        },
+        "before_sensitive": false,
+        "after_sensitive": {}
+      }
+    },
+    {
+      "address": "module.network.aws_nat_gateway.this[0]",
+      "module_address": "module.network",
+      "mode": "managed",
+      "type": "aws_nat_gateway",
+      "name": "this",
+      "index": 0,
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "connectivity_type": "public",
+          "tags": {
+            "Environment": "staging",
+            "Name": "staging-us-east-1a"
+          },
+          "tags_all": {
+            "Environment": "staging",
+            "Name": "staging-us-east-1a"
+          }
+        },
+        "after_unknown": {
+          "allocation_id": true,
+          "id": true,
+          "network_interface_id": true,
+          "private_ip": true,
+          "public_ip": true,
+          "subnet_id": true
+        },
+        "before_sensitive": false,
+        "after_sensitive": {}
+      }
+    },
+    {
+      "address": "module.network.aws_nat_gateway.this[1]",
+      "module_address": "module.network",
+      "mode": "managed",
+      "type": "aws_nat_gateway",
+      "name": "this",
+      "index": 1,
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "connectivity_type": "public",
+          "tags": {
+            "Environment": "staging",
+            "Name": "staging-us-east-1b"
+          },
+          "tags_all": {
+            "Environment": "staging",
+            "Name": "staging-us-east-1b"
+          }
+        },
+        "after_unknown": {
+          "allocation_id": true,
+          "id": true,
+          "network_interface_id": true,
+          "private_ip": true,
+          "public_ip": true,
+          "subnet_id": true
+        },
+        "before_sensitive": false,
+        "after_sensitive": {}
+      }
+    },
+    {
+      "address": "module.network.aws_nat_gateway.this[2]",
+      "module_address": "module.network",
+      "mode": "managed",
+      "type": "aws_nat_gateway",
+      "name": "this",
+      "index": 2,
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "connectivity_type": "public",
+          "tags": {
+            "Environment": "staging",
+            "Name": "staging-us-east-1c"
+          },
+          "tags_all": {
+            "Environment": "staging",
+            "Name": "staging-us-east-1c"
+          }
+        },
+        "after_unknown": {
+          "allocation_id": true,
+          "id": true,
+          "network_interface_id": true,
+          "private_ip": true,
+          "public_ip": true,
+          "subnet_id": true
+        },
+        "before_sensitive": false,
+        "after_sensitive": {}
+      }
+    },
+    {
+      "address": "module.network.aws_route_table.public",
+      "module_address": "module.network",
+      "mode": "managed",
+      "type": "aws_route_table",
+      "name": "public",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "tags": {
+            "Environment": "staging",
+            "Name": "staging-public"
+          },
+          "tags_all": {
+            "Environment": "staging",
+            "Name": "staging-public"
+          }
+        },
+        "after_unknown": {
+          "arn": true,
+          "id": true,
+          "owner_id": true,
+          "route": true,
+          "vpc_id": true
+        },
+        "before_sensitive": false,
+        "after_sensitive": {}
+      }
+    },
+    {
+      "address": "module.network.aws_route_table.private[0]",
+      "module_address": "module.network",
+      "mode": "managed",
+      "type": "aws_route_table",
+      "name": "private",
+      "index": 0,
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "tags": {
+            "Environment": "staging",
+            "Name": "staging-private-us-east-1a"
+          },
+          "tags_all": {
+            "Environment": "staging",
+            "Name": "staging-private-us-east-1a"
+          }
+        },
+        "after_unknown": {
+          "arn": true,
+          "id": true,
+          "owner_id": true,
+          "route": true,
+          "vpc_id": true
+        },
+        "before_sensitive": false,
+        "after_sensitive": {}
+      }
+    },
+    {
+      "address": "module.network.aws_route_table.private[1]",
+      "module_address": "module.network",
+      "mode": "managed",
+      "type": "aws_route_table",
+      "name": "private",
+      "index": 1,
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "tags": {
+            "Environment": "staging",
+            "Name": "staging-private-us-east-1b"
+          },
+          "tags_all": {
+            "Environment": "staging",
+            "Name": "staging-private-us-east-1b"
+          }
+        },
+        "after_unknown": {
+          "arn": true,
+          "id": true,
+          "owner_id": true,
+          "route": true,
+          "vpc_id": true
+        },
+        "before_sensitive": false,
+        "after_sensitive": {}
+      }
+    },
+    {
+      "address": "module.network.aws_route_table.private[2]",
+      "module_address": "module.network",
+      "mode": "managed",
+      "type": "aws_route_table",
+      "name": "private",
+      "index": 2,
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "tags": {
+            "Environment": "staging",
+            "Name": "staging-private-us-east-1c"
+          },
+          "tags_all": {
+            "Environment": "staging",
+            "Name": "staging-private-us-east-1c"
+          }
+        },
+        "after_unknown": {
+          "arn": true,
+          "id": true,
+          "owner_id": true,
+          "route": true,
+          "vpc_id": true
+        },
+        "before_sensitive": false,
+        "after_sensitive": {}
+      }
+    },
+    {
+      "address": "module.network.aws_route.public_internet",
+      "module_address": "module.network",
+      "mode": "managed",
+      "type": "aws_route",
+      "name": "public_internet",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "destination_cidr_block": "0.0.0.0/0",
+          "timeouts": null
+        },
+        "after_unknown": {
+          "gateway_id": true,
+          "id": true,
+          "instance_owner_id": true,
+          "origin": true,
+          "route_table_id": true,
+          "state": true
+        },
+        "before_sensitive": false,
+        "after_sensitive": {}
+      }
+    },
+    {
+      "address": "module.network.aws_route.private_nat[0]",
+      "module_address": "module.network",
+      "mode": "managed",
+      "type": "aws_route",
+      "name": "private_nat",
+      "index": 0,
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "destination_cidr_block": "0.0.0.0/0",
+          "timeouts": null
+        },
+        "after_unknown": {
+          "id": true,
+          "nat_gateway_id": true,
+          "origin": true,
+          "route_table_id": true,
+          "state": true
+        },
+        "before_sensitive": false,
+        "after_sensitive": {}
+      }
+    },
+    {
+      "address": "module.network.aws_route.private_nat[1]",
+      "module_address": "module.network",
+      "mode": "managed",
+      "type": "aws_route",
+      "name": "private_nat",
+      "index": 1,
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "destination_cidr_block": "0.0.0.0/0",
+          "timeouts": null
+        },
+        "after_unknown": {
+          "id": true,
+          "nat_gateway_id": true,
+          "origin": true,
+          "route_table_id": true,
+          "state": true
+        },
+        "before_sensitive": false,
+        "after_sensitive": {}
+      }
+    },
+    {
+      "address": "module.network.aws_route.private_nat[2]",
+      "module_address": "module.network",
+      "mode": "managed",
+      "type": "aws_route",
+      "name": "private_nat",
+      "index": 2,
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "destination_cidr_block": "0.0.0.0/0",
+          "timeouts": null
+        },
+        "after_unknown": {
+          "id": true,
+          "nat_gateway_id": true,
+          "origin": true,
+          "route_table_id": true,
+          "state": true
+        },
+        "before_sensitive": false,
+        "after_sensitive": {}
+      }
+    },
+    {
+      "address": "module.network.aws_route_table_association.public[0]",
+      "module_address": "module.network",
+      "mode": "managed",
+      "type": "aws_route_table_association",
+      "name": "public",
+      "index": 0,
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "gateway_id": null,
+          "timeouts": null
+        },
+        "after_unknown": {
+          "id": true,
+          "route_table_id": true,
+          "subnet_id": true
+        },
+        "before_sensitive": false,
+        "after_sensitive": {}
+      }
+    },
+    {
+      "address": "module.network.aws_route_table_association.public[1]",
+      "module_address": "module.network",
+      "mode": "managed",
+      "type": "aws_route_table_association",
+      "name": "public",
+      "index": 1,
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "gateway_id": null,
+          "timeouts": null
+        },
+        "after_unknown": {
+          "id": true,
+          "route_table_id": true,
+          "subnet_id": true
+        },
+        "before_sensitive": false,
+        "after_sensitive": {}
+      }
+    },
+    {
+      "address": "module.network.aws_route_table_association.public[2]",
+      "module_address": "module.network",
+      "mode": "managed",
+      "type": "aws_route_table_association",
+      "name": "public",
+      "index": 2,
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "gateway_id": null,
+          "timeouts": null
+        },
+        "after_unknown": {
+          "id": true,
+          "route_table_id": true,
+          "subnet_id": true
+        },
+        "before_sensitive": false,
+        "after_sensitive": {}
+      }
+    },
+    {
+      "address": "module.network.aws_route_table_association.private[0]",
+      "module_address": "module.network",
+      "mode": "managed",
+      "type": "aws_route_table_association",
+      "name": "private",
+      "index": 0,
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "gateway_id": null,
+          "timeouts": null
+        },
+        "after_unknown": {
+          "id": true,
+          "route_table_id": true,
+          "subnet_id": true
+        },
+        "before_sensitive": false,
+        "after_sensitive": {}
+      }
+    },
+    {
+      "address": "module.network.aws_route_table_association.private[1]",
+      "module_address": "module.network",
+      "mode": "managed",
+      "type": "aws_route_table_association",
+      "name": "private",
+      "index": 1,
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "gateway_id": null,
+          "timeouts": null
+        },
+        "after_unknown": {
+          "id": true,
+          "route_table_id": true,
+          "subnet_id": true
+        },
+        "before_sensitive": false,
+        "after_sensitive": {}
+      }
+    },
+    {
+      "address": "module.network.aws_route_table_association.private[2]",
+      "module_address": "module.network",
+      "mode": "managed",
+      "type": "aws_route_table_association",
+      "name": "private",
+      "index": 2,
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "gateway_id": null,
+          "timeouts": null
+        },
+        "after_unknown": {
+          "id": true,
+          "route_table_id": true,
+          "subnet_id": true
+        },
+        "before_sensitive": false,
+        "after_sensitive": {}
+      }
+    },
+    {
+      "address": "module.app.aws_security_group.alb",
+      "module_address": "module.app",
+      "mode": "managed",
+      "type": "aws_security_group",
+      "name": "alb",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "description": "Public ALB for checkout-api",
+          "egress": [
+            {
+              "cidr_blocks": [
+                "0.0.0.0/0"
+              ],
+              "description": "",
+              "from_port": 0,
+              "ipv6_cidr_blocks": [],
+              "prefix_list_ids": [],
+              "protocol": "-1",
+              "security_groups": [],
+              "self": false,
+              "to_port": 0
+            }
+          ],
+          "ingress": [
+            {
+              "cidr_blocks": [
+                "0.0.0.0/0"
+              ],
+              "description": "HTTPS",
+              "from_port": 443,
+              "ipv6_cidr_blocks": [
+                "::/0"
+              ],
+              "prefix_list_ids": [],
+              "protocol": "tcp",
+              "security_groups": [],
+              "self": false,
+              "to_port": 443
+            }
+          ],
+          "name": "checkout-api-alb",
+          "revoke_rules_on_delete": false,
+          "tags": {
+            "Environment": "staging",
+            "Name": "checkout-api-alb"
+          },
+          "tags_all": {
+            "Environment": "staging",
+            "Name": "checkout-api-alb"
+          },
+          "timeouts": null
+        },
+        "after_unknown": {
+          "arn": true,
+          "id": true,
+          "name_prefix": true,
+          "owner_id": true,
+          "vpc_id": true
+        },
+        "before_sensitive": false,
+        "after_sensitive": {}
+      }
+    },
+    {
+      "address": "module.app.aws_security_group.service",
+      "module_address": "module.app",
+      "mode": "managed",
+      "type": "aws_security_group",
+      "name": "service",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "description": "checkout-api tasks",
+          "egress": [
+            {
+              "cidr_blocks": [
+                "0.0.0.0/0"
+              ],
+              "description": "",
+              "from_port": 0,
+              "ipv6_cidr_blocks": [],
+              "prefix_list_ids": [],
+              "protocol": "-1",
+              "security_groups": [],
+              "self": false,
+              "to_port": 0
+            }
+          ],
+          "name": "checkout-api-service",
+          "revoke_rules_on_delete": false,
+          "tags": {
+            "Environment": "staging",
+            "Name": "checkout-api-service"
+          },
+          "tags_all": {
+            "Environment": "staging",
+            "Name": "checkout-api-service"
+          },
+          "timeouts": null
+        },
+        "after_unknown": {
+          "arn": true,
+          "id": true,
+          "name_prefix": true,
+          "owner_id": true,
+          "vpc_id": true,
+          "ingress": true
+        },
+        "before_sensitive": false,
+        "after_sensitive": {}
+      }
+    },
+    {
+      "address": "module.app.aws_lb.this",
+      "module_address": "module.app",
+      "mode": "managed",
+      "type": "aws_lb",
+      "name": "this",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "internal": false,
+          "load_balancer_type": "application",
+          "name": "checkout-api",
+          "idle_timeout": 60,
+          "drop_invalid_header_fields": true,
+          "enable_deletion_protection": false,
+          "tags": {
+            "Environment": "staging",
+            "Name": "checkout-api"
+          },
+          "tags_all": {
+            "Environment": "staging",
+            "Name": "checkout-api"
+          }
+        },
+        "after_unknown": {
+          "arn": true,
+          "arn_suffix": true,
+          "dns_name": true,
+          "id": true,
+          "security_groups": true,
+          "subnets": true,
+          "vpc_id": true,
+          "zone_id": true
+        },
+        "before_sensitive": false,
+        "after_sensitive": {}
+      }
+    },
+    {
+      "address": "module.app.aws_lb_target_group.this",
+      "module_address": "module.app",
+      "mode": "managed",
+      "type": "aws_lb_target_group",
+      "name": "this",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "name": "checkout-api",
+          "port": 8080,
+          "protocol": "HTTP",
+          "target_type": "ip",
+          "health_check": [
+            {
+              "enabled": true,
+              "path": "/healthz",
+              "matcher": "200",
+              "interval": 15
+            }
+          ],
+          "tags": {
+            "Environment": "staging",
+            "Name": "checkout-api"
+          },
+          "tags_all": {
+            "Environment": "staging",
+            "Name": "checkout-api"
+          }
+        },
+        "after_unknown": {
+          "arn": true,
+          "arn_suffix": true,
+          "id": true,
+          "vpc_id": true
+        },
+        "before_sensitive": false,
+        "after_sensitive": {}
+      }
+    },
+    {
+      "address": "module.app.aws_lb_listener.https",
+      "module_address": "module.app",
+      "mode": "managed",
+      "type": "aws_lb_listener",
+      "name": "https",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "port": 443,
+          "protocol": "HTTPS",
+          "ssl_policy": "ELBSecurityPolicy-TLS13-1-2-2021-06",
+          "certificate_arn": "arn:aws:acm:us-east-1:123456789012:certificate/9a8b7c6d-5e4f-3a2b-1c0d-9e8f7a6b5c4d",
+          "default_action": [
+            {
+              "type": "forward"
+            }
+          ],
+          "tags": null
+        },
+        "after_unknown": {
+          "arn": true,
+          "id": true,
+          "load_balancer_arn": true,
+          "tags_all": true,
+          "default_action": [
+            {
+              "target_group_arn": true
+            }
+          ]
+        },
+        "before_sensitive": false,
+        "after_sensitive": {}
+      }
+    },
+    {
+      "address": "module.app.aws_ecs_cluster.this",
+      "module_address": "module.app",
+      "mode": "managed",
+      "type": "aws_ecs_cluster",
+      "name": "this",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "name": "staging",
+          "setting": [
+            {
+              "name": "containerInsights",
+              "value": "enabled"
+            }
+          ],
+          "tags": {
+            "Environment": "staging",
+            "Name": "staging"
+          },
+          "tags_all": {
+            "Environment": "staging",
+            "Name": "staging"
+          }
+        },
+        "after_unknown": {
+          "arn": true,
+          "id": true
+        },
+        "before_sensitive": false,
+        "after_sensitive": {}
+      }
+    },
+    {
+      "address": "module.app.aws_ecs_task_definition.this",
+      "module_address": "module.app",
+      "mode": "managed",
+      "type": "aws_ecs_task_definition",
+      "name": "this",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "container_definitions": "[{\"name\":\"checkout-api\",\"image\":\"123456789012.dkr.ecr.us-east-1.amazonaws.com/checkout-api:2.14.0\",\"essential\":true,\"portMappings\":[{\"containerPort\":8080,\"protocol\":\"tcp\"}],\"environment\":[{\"name\":\"LOG_LEVEL\",\"value\":\"info\"}],\"logConfiguration\":{\"logDriver\":\"awslogs\",\"options\":{\"awslogs-group\":\"/ecs/checkout-api\",\"awslogs-region\":\"us-east-1\",\"awslogs-stream-prefix\":\"app\"}}}]",
+          "cpu": "512",
+          "family": "checkout-api",
+          "memory": "1024",
+          "network_mode": "awsvpc",
+          "requires_compatibilities": [
+            "FARGATE"
+          ],
+          "tags": {
+            "Environment": "staging",
+            "Name": "checkout-api"
+          },
+          "tags_all": {
+            "Environment": "staging",
+            "Name": "checkout-api"
+          }
+        },
+        "after_unknown": {
+          "arn": true,
+          "arn_without_revision": true,
+          "execution_role_arn": true,
+          "id": true,
+          "revision": true
+        },
+        "before_sensitive": false,
+        "after_sensitive": {}
+      }
+    },
+    {
+      "address": "module.app.aws_ecs_service.this",
+      "module_address": "module.app",
+      "mode": "managed",
+      "type": "aws_ecs_service",
+      "name": "this",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "desired_count": 3,
+          "launch_type": "FARGATE",
+          "name": "checkout-api",
+          "deployment_circuit_breaker": [
+            {
+              "enable": true,
+              "rollback": true
+            }
+          ],
+          "tags": {
+            "Environment": "staging",
+            "Name": "checkout-api"
+          },
+          "tags_all": {
+            "Environment": "staging",
+            "Name": "checkout-api"
+          }
+        },
+        "after_unknown": {
+          "cluster": true,
+          "iam_role": true,
+          "id": true,
+          "task_definition": true,
+          "load_balancer": true,
+          "network_configuration": true
+        },
+        "before_sensitive": false,
+        "after_sensitive": {}
+      }
+    },
+    {
+      "address": "module.app.aws_iam_role.task_execution",
+      "module_address": "module.app",
+      "mode": "managed",
+      "type": "aws_iam_role",
+      "name": "task_execution",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "assume_role_policy": "{\"Version\":\"2012-10-17\",\"Statement\":[{\"Effect\":\"Allow\",\"Principal\":{\"Service\":\"ecs-tasks.amazonaws.com\"},\"Action\":\"sts:AssumeRole\"}]}",
+          "force_detach_policies": false,
+          "max_session_duration": 3600,
+          "name": "checkout-api-task-execution",
+          "path": "/",
+          "tags": {
+            "Environment": "staging",
+            "Name": "checkout-api"
+          },
+          "tags_all": {
+            "Environment": "staging",
+            "Name": "checkout-api"
+          }
+        },
+        "after_unknown": {
+          "arn": true,
+          "create_date": true,
+          "id": true,
+          "inline_policy": true,
+          "managed_policy_arns": true,
+          "name_prefix": true,
+          "unique_id": true
+        },
+        "before_sensitive": false,
+        "after_sensitive": {}
+      }
+    },
+    {
+      "address": "module.app.aws_iam_role_policy_attachment.task_execution",
+      "module_address": "module.app",
+      "mode": "managed",
+      "type": "aws_iam_role_policy_attachment",
+      "name": "task_execution",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "policy_arn": "arn:aws:iam::aws:policy/service-role/AmazonECSTaskExecutionRolePolicy",
+          "role": "checkout-api-task-execution"
+        },
+        "after_unknown": {
+          "id": true
+        },
+        "before_sensitive": false,
+        "after_sensitive": {}
+      }
+    },
+    {
+      "address": "module.app.aws_cloudwatch_log_group.this",
+      "module_address": "module.app",
+      "mode": "managed",
+      "type": "aws_cloudwatch_log_group",
+      "name": "this",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "name": "/ecs/checkout-api",
+          "retention_in_days": 30,
+          "skip_destroy": false,
+          "tags": {
+            "Environment": "staging",
+            "Name": "checkout-api"
+          },
+          "tags_all": {
+            "Environment": "staging",
+            "Name": "checkout-api"
+          }
+        },
+        "after_unknown": {
+          "arn": true,
+          "id": true
+        },
+        "before_sensitive": false,
+        "after_sensitive": {}
+      }
+    },
+    {
+      "address": "module.app.aws_route53_record.app",
+      "module_address": "module.app",
+      "mode": "managed",
+      "type": "aws_route53_record",
+      "name": "app",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "name": "checkout.staging.acme.io",
+          "type": "A",
+          "zone_id": "Z0987654321ZYXWVUTSRQ",
+          "alias": [
+            {
+              "evaluate_target_health": true
+            }
+          ]
+        },
+        "after_unknown": {
+          "fqdn": true,
+          "id": true,
+          "alias": [
+            {
+              "name": true,
+              "zone_id": true
+            }
+          ]
+        },
+        "before_sensitive": false,
+        "after_sensitive": {}
+      }
+    }
+  ],
+  "configuration": {
+    "provider_config": {
+      "aws": {
+        "name": "aws",
+        "full_name": "registry.terraform.io/hashicorp/aws",
+        "expressions": {
+          "region": {
+            "constant_value": "us-east-1"
+          }
+        }
+      }
+    },
+    "root_module": {}
+  },
+  "timestamp": "2026-11-04T18:22:41Z",
+  "applyable": true,
+  "complete": true,
+  "errored": false
+}

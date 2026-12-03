@@ -1,0 +1,246 @@
+{
+  "format_version": "1.2",
+  "terraform_version": "1.9.5",
+  "planned_values": {
+    "root_module": {}
+  },
+  "resource_changes": [
+    {
+      "address": "aws_iam_role.github_actions",
+      "mode": "managed",
+      "type": "aws_iam_role",
+      "name": "github_actions",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "update"
+        ],
+        "before": {
+          "arn": "arn:aws:iam::123456789012:role/github-actions-deploy",
+          "assume_role_policy": "{\"Version\":\"2012-10-17\",\"Statement\":[{\"Effect\":\"Allow\",\"Principal\":{\"Federated\":\"arn:aws:iam::123456789012:oidc-provider/token.actions.githubusercontent.com\"},\"Action\":\"sts:AssumeRoleWithWebIdentity\",\"Condition\":{\"StringEquals\":{\"token.actions.githubusercontent.com:aud\":\"sts.amazonaws.com\"},\"StringLike\":{\"token.actions.githubusercontent.com:sub\":\"repo:acme/infra:ref:refs/heads/main\"}}}]}",
+          "create_date": "2025-02-11T09:14:03Z",
+          "description": "Assumed by GitHub Actions via OIDC",
+          "force_detach_policies": false,
+          "id": "github-actions-deploy",
+          "inline_policy": [],
+          "managed_policy_arns": [
+            "arn:aws:iam::123456789012:policy/deploy"
+          ],
+          "max_session_duration": 3600,
+          "name": "github-actions-deploy",
+          "name_prefix": "",
+          "path": "/",
+          "permissions_boundary": "",
+          "tags": {},
+          "tags_all": {
+            "ManagedBy": "terraform"
+          },
+          "unique_id": "AROAXXXXXXXXXXXXXXXXX"
+        },
+        "after": {
+          "arn": "arn:aws:iam::123456789012:role/github-actions-deploy",
+          "assume_role_policy": "{\"Version\":\"2012-10-17\",\"Statement\":[{\"Effect\":\"Allow\",\"Principal\":{\"Federated\":\"arn:aws:iam::123456789012:oidc-provider/token.actions.githubusercontent.com\"},\"Action\":\"sts:AssumeRoleWithWebIdentity\",\"Condition\":{\"StringEquals\":{\"token.actions.githubusercontent.com:aud\":\"sts.amazonaws.com\"},\"StringLike\":{\"token.actions.githubusercontent.com:sub\":\"repo:acme/*\"}}}]}",
+          "create_date": "2025-02-11T09:14:03Z",
+          "description": "Assumed by GitHub Actions via OIDC",
+          "force_detach_policies": false,
+          "id": "github-actions-deploy",
+          "inline_policy": [],
+          "managed_policy_arns": [
+            "arn:aws:iam::123456789012:policy/deploy"
+          ],
+          "max_session_duration": 7200,
+          "name": "github-actions-deploy",
+          "name_prefix": "",
+          "path": "/",
+          "permissions_boundary": "",
+          "tags": {},
+          "tags_all": {
+            "ManagedBy": "terraform"
+          },
+          "unique_id": "AROAXXXXXXXXXXXXXXXXX"
+        },
+        "after_unknown": {
+          "inline_policy": [],
+          "managed_policy_arns": [
+            false
+          ],
+          "tags": {},
+          "tags_all": {}
+        },
+        "before_sensitive": {
+          "inline_policy": [],
+          "managed_policy_arns": [
+            false
+          ],
+          "tags": {},
+          "tags_all": {}
+        },
+        "after_sensitive": {
+          "inline_policy": [],
+          "managed_policy_arns": [
+            false
+          ],
+          "tags": {},
+          "tags_all": {}
+        }
+      }
+    },
+    {
+      "address": "aws_iam_policy.deploy",
+      "mode": "managed",
+      "type": "aws_iam_policy",
+      "name": "deploy",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "update"
+        ],
+        "before": {
+          "arn": "arn:aws:iam::123456789012:policy/deploy",
+          "attachment_count": 1,
+          "description": "CI deploy permissions",
+          "id": "arn:aws:iam::123456789012:policy/deploy",
+          "name": "deploy",
+          "name_prefix": "",
+          "path": "/",
+          "policy": "{\"Version\":\"2012-10-17\",\"Statement\":[{\"Sid\":\"Artifacts\",\"Effect\":\"Allow\",\"Action\":[\"s3:GetObject\",\"s3:PutObject\"],\"Resource\":\"arn:aws:s3:::acme-deploy-artifacts/*\"}]}",
+          "policy_id": "ANPAXXXXXXXXXXXXXXXXX",
+          "tags": {},
+          "tags_all": {
+            "ManagedBy": "terraform"
+          }
+        },
+        "after": {
+          "arn": "arn:aws:iam::123456789012:policy/deploy",
+          "attachment_count": 1,
+          "description": "CI deploy permissions",
+          "id": "arn:aws:iam::123456789012:policy/deploy",
+          "name": "deploy",
+          "name_prefix": "",
+          "path": "/",
+          "policy": "{\"Version\":\"2012-10-17\",\"Statement\":[{\"Sid\":\"Artifacts\",\"Effect\":\"Allow\",\"Action\":[\"s3:GetObject\",\"s3:PutObject\"],\"Resource\":\"arn:aws:s3:::acme-deploy-artifacts/*\"},{\"Sid\":\"Images\",\"Effect\":\"Allow\",\"Action\":\"ecr:*\",\"Resource\":\"*\"}]}",
+          "policy_id": "ANPAXXXXXXXXXXXXXXXXX",
+          "tags": {},
+          "tags_all": {
+            "ManagedBy": "terraform"
+          }
+        },
+        "after_unknown": {
+          "tags": {},
+          "tags_all": {}
+        },
+        "before_sensitive": {
+          "tags": {},
+          "tags_all": {}
+        },
+        "after_sensitive": {
+          "tags": {},
+          "tags_all": {}
+        }
+      }
+    },
+    {
+      "address": "aws_iam_role_policy_attachment.break_glass_admin",
+      "mode": "managed",
+      "type": "aws_iam_role_policy_attachment",
+      "name": "break_glass_admin",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "policy_arn": "arn:aws:iam::aws:policy/AdministratorAccess",
+          "role": "break-glass"
+        },
+        "after_unknown": {
+          "id": true
+        },
+        "before_sensitive": false,
+        "after_sensitive": {}
+      }
+    },
+    {
+      "address": "aws_iam_access_key.deploy_bot",
+      "mode": "managed",
+      "type": "aws_iam_access_key",
+      "name": "deploy_bot",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "pgp_key": null,
+          "status": "Active",
+          "user": "deploy-bot"
+        },
+        "after_unknown": {
+          "create_date": true,
+          "encrypted_secret": true,
+          "encrypted_ses_smtp_password_v4": true,
+          "id": true,
+          "key_fingerprint": true,
+          "secret": true,
+          "ses_smtp_password_v4": true
+        },
+        "before_sensitive": false,
+        "after_sensitive": {
+          "secret": true,
+          "ses_smtp_password_v4": true
+        }
+      }
+    },
+    {
+      "address": "aws_iam_user.legacy_ci",
+      "mode": "managed",
+      "type": "aws_iam_user",
+      "name": "legacy_ci",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "delete"
+        ],
+        "before": {
+          "arn": "arn:aws:iam::123456789012:user/legacy-ci",
+          "force_destroy": false,
+          "id": "legacy-ci",
+          "name": "legacy-ci",
+          "path": "/",
+          "permissions_boundary": "",
+          "tags": {},
+          "tags_all": {},
+          "unique_id": "AIDAXXXXXXXXXXXXXXXXX"
+        },
+        "after": null,
+        "after_unknown": false,
+        "before_sensitive": {
+          "tags": {},
+          "tags_all": {}
+        },
+        "after_sensitive": false
+      },
+      "action_reason": "delete_because_no_resource_config"
+    }
+  ],
+  "configuration": {
+    "provider_config": {
+      "aws": {
+        "name": "aws",
+        "full_name": "registry.terraform.io/hashicorp/aws",
+        "expressions": {
+          "region": {
+            "constant_value": "us-east-1"
+          }
+        }
+      }
+    },
+    "root_module": {}
+  },
+  "timestamp": "2026-11-04T18:22:41Z",
+  "applyable": true,
+  "complete": true,
+  "errored": false
+}

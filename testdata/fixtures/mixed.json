@@ -1,0 +1,514 @@
+{
+  "format_version": "1.2",
+  "terraform_version": "1.9.5",
+  "planned_values": {
+    "root_module": {}
+  },
+  "resource_changes": [
+    {
+      "address": "data.aws_caller_identity.current",
+      "mode": "data",
+      "type": "aws_caller_identity",
+      "name": "current",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "read"
+        ],
+        "before": null,
+        "after": {
+          "account_id": null
+        },
+        "after_unknown": {
+          "account_id": true
+        },
+        "before_sensitive": false,
+        "after_sensitive": {}
+      }
+    },
+    {
+      "address": "aws_s3_bucket.static",
+      "mode": "managed",
+      "type": "aws_s3_bucket",
+      "name": "static",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "no-op"
+        ],
+        "before": {
+          "bucket": "acme-static"
+        },
+        "after": {
+          "bucket": "acme-static"
+        },
+        "after_unknown": {},
+        "before_sensitive": {},
+        "after_sensitive": {}
+      }
+    },
+    {
+      "address": "module.app.aws_ecs_task_definition.api",
+      "module_address": "module.app",
+      "mode": "managed",
+      "type": "aws_ecs_task_definition",
+      "name": "api",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "create",
+          "delete"
+        ],
+        "before": {
+          "arn": "arn:aws:ecs:us-east-1:123456789012:task-definition/api:41",
+          "arn_without_revision": "arn:aws:ecs:us-east-1:123456789012:task-definition/api",
+          "container_definitions": "[{\"name\":\"api\",\"image\":\"123456789012.dkr.ecr.us-east-1.amazonaws.com/api:1.4.2\",\"essential\":true,\"environment\":[{\"name\":\"FEATURE_CHECKOUT_V2\",\"value\":\"false\"},{\"name\":\"LOG_LEVEL\",\"value\":\"info\"}],\"portMappings\":[{\"containerPort\":8080,\"hostPort\":8080,\"protocol\":\"tcp\"}]}]",
+          "cpu": "256",
+          "execution_role_arn": "arn:aws:iam::123456789012:role/api-task-execution",
+          "family": "api",
+          "id": "api",
+          "memory": "512",
+          "network_mode": "awsvpc",
+          "requires_compatibilities": [
+            "FARGATE"
+          ],
+          "revision": 41,
+          "tags": {},
+          "tags_all": {}
+        },
+        "after": {
+          "arn": null,
+          "arn_without_revision": null,
+          "container_definitions": "[{\"name\":\"api\",\"image\":\"123456789012.dkr.ecr.us-east-1.amazonaws.com/api:1.5.0\",\"essential\":true,\"environment\":[{\"name\":\"FEATURE_CHECKOUT_V2\",\"value\":\"true\"},{\"name\":\"LOG_LEVEL\",\"value\":\"info\"}],\"portMappings\":[{\"containerPort\":8080,\"hostPort\":8080,\"protocol\":\"tcp\"}]}]",
+          "cpu": "256",
+          "execution_role_arn": "arn:aws:iam::123456789012:role/api-task-execution",
+          "family": "api",
+          "id": null,
+          "memory": "512",
+          "network_mode": "awsvpc",
+          "requires_compatibilities": [
+            "FARGATE"
+          ],
+          "revision": null,
+          "tags": {},
+          "tags_all": {}
+        },
+        "after_unknown": {
+          "arn": true,
+          "arn_without_revision": true,
+          "id": true,
+          "revision": true,
+          "tags": {},
+          "tags_all": {},
+          "requires_compatibilities": [
+            false
+          ]
+        },
+        "before_sensitive": {},
+        "after_sensitive": {},
+        "replace_paths": [
+          [
+            "container_definitions"
+          ]
+        ]
+      },
+      "action_reason": "replace_because_cannot_update"
+    },
+    {
+      "address": "module.app.aws_ecs_service.api",
+      "module_address": "module.app",
+      "mode": "managed",
+      "type": "aws_ecs_service",
+      "name": "api",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "update"
+        ],
+        "before": {
+          "cluster": "arn:aws:ecs:us-east-1:123456789012:cluster/prod",
+          "desired_count": 4,
+          "id": "arn:aws:ecs:us-east-1:123456789012:service/prod/api",
+          "launch_type": "FARGATE",
+          "name": "api",
+          "task_definition": "arn:aws:ecs:us-east-1:123456789012:task-definition/api:41",
+          "tags": {},
+          "tags_all": {}
+        },
+        "after": {
+          "cluster": "arn:aws:ecs:us-east-1:123456789012:cluster/prod",
+          "desired_count": 6,
+          "id": "arn:aws:ecs:us-east-1:123456789012:service/prod/api",
+          "launch_type": "FARGATE",
+          "name": "api",
+          "task_definition": null,
+          "tags": {},
+          "tags_all": {}
+        },
+        "after_unknown": {
+          "task_definition": true,
+          "tags": {},
+          "tags_all": {}
+        },
+        "before_sensitive": {},
+        "after_sensitive": {}
+      }
+    },
+    {
+      "address": "aws_instance.worker[\"blue\"]",
+      "mode": "managed",
+      "type": "aws_instance",
+      "name": "worker",
+      "index": "blue",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "delete",
+          "create"
+        ],
+        "before": {
+          "ami": "ami-0abcdef1234567890",
+          "arn": "arn:aws:ec2:us-east-1:123456789012:instance/i-0blue",
+          "id": "i-0blue",
+          "instance_type": "m6i.large",
+          "private_ip": "10.0.12.34",
+          "tags": {
+            "Name": "worker-blue"
+          }
+        },
+        "after": {
+          "ami": "ami-0abcdef1234567890",
+          "arn": null,
+          "id": null,
+          "instance_type": "m6i.large",
+          "private_ip": null,
+          "tags": {
+            "Name": "worker-blue"
+          }
+        },
+        "after_unknown": {
+          "arn": true,
+          "id": true,
+          "private_ip": true
+        },
+        "before_sensitive": {},
+        "after_sensitive": {}
+      },
+      "action_reason": "replace_by_request"
+    },
+    {
+      "address": "aws_instance.legacy",
+      "mode": "managed",
+      "type": "aws_instance",
+      "name": "legacy",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "deposed": "a1b2c3d4",
+      "change": {
+        "actions": [
+          "delete"
+        ],
+        "before": {
+          "ami": "ami-0abcdef1234567890",
+          "arn": "arn:aws:ec2:us-east-1:123456789012:instance/i-0legacy",
+          "id": "i-0legacy",
+          "instance_type": "m6i.large",
+          "private_ip": "10.0.12.34",
+          "tags": {
+            "Name": "worker-legacy"
+          }
+        },
+        "after": null,
+        "after_unknown": false,
+        "before_sensitive": {},
+        "after_sensitive": false
+      }
+    },
+    {
+      "address": "aws_lambda_function.thumbnailer",
+      "mode": "managed",
+      "type": "aws_lambda_function",
+      "name": "thumbnailer",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "update"
+        ],
+        "before": {
+          "architectures": [
+            "x86_64"
+          ],
+          "arn": "arn:aws:lambda:us-east-1:123456789012:function:thumbnailer",
+          "environment": [
+            {
+              "variables": {
+                "API_TOKEN": "tok_live_51Hx8sQ2eZvKYlo2C",
+                "BUCKET": "acme-uploads"
+              }
+            }
+          ],
+          "function_name": "thumbnailer",
+          "handler": "index.handler",
+          "memory_size": 512,
+          "runtime": "nodejs18.x",
+          "timeout": 30,
+          "tags": {
+            "app.kubernetes.io/name": "thumbnailer",
+            "team": "media"
+          },
+          "tags_all": {
+            "app.kubernetes.io/name": "thumbnailer",
+            "team": "media"
+          }
+        },
+        "after": {
+          "architectures": [
+            "arm64"
+          ],
+          "arn": "arn:aws:lambda:us-east-1:123456789012:function:thumbnailer",
+          "environment": [
+            {
+              "variables": {
+                "API_TOKEN": "tok_live_99Zz1aB7cDeFgHiJk",
+                "BUCKET": "acme-uploads"
+              }
+            }
+          ],
+          "function_name": "thumbnailer",
+          "handler": "index.handler",
+          "memory_size": 1024,
+          "runtime": "nodejs20.x",
+          "timeout": 30,
+          "tags": {
+            "app.kubernetes.io/name": "thumbnailer",
+            "team": "media",
+            "cost-center": "cc-1042"
+          },
+          "tags_all": {
+            "app.kubernetes.io/name": "thumbnailer",
+            "team": "media",
+            "cost-center": "cc-1042"
+          }
+        },
+        "after_unknown": {
+          "architectures": [
+            false
+          ],
+          "environment": [
+            {
+              "variables": {}
+            }
+          ],
+          "tags": {},
+          "tags_all": {}
+        },
+        "before_sensitive": {},
+        "after_sensitive": {}
+      }
+    },
+    {
+      "address": "aws_dynamodb_table.sessions",
+      "mode": "managed",
+      "type": "aws_dynamodb_table",
+      "name": "sessions",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "update"
+        ],
+        "before": {
+          "arn": "arn:aws:dynamodb:us-east-1:123456789012:table/sessions",
+          "billing_mode": "PAY_PER_REQUEST",
+          "deletion_protection_enabled": true,
+          "hash_key": "session_id",
+          "id": "sessions",
+          "name": "sessions",
+          "point_in_time_recovery": [
+            {
+              "enabled": true
+            }
+          ],
+          "ttl": [
+            {
+              "attribute_name": "expires_at",
+              "enabled": true
+            }
+          ],
+          "tags": {},
+          "tags_all": {}
+        },
+        "after": {
+          "arn": "arn:aws:dynamodb:us-east-1:123456789012:table/sessions",
+          "billing_mode": "PAY_PER_REQUEST",
+          "deletion_protection_enabled": false,
+          "hash_key": "session_id",
+          "id": "sessions",
+          "name": "sessions",
+          "point_in_time_recovery": [
+            {
+              "enabled": false
+            }
+          ],
+          "ttl": [
+            {
+              "attribute_name": "expires_at",
+              "enabled": true
+            }
+          ],
+          "tags": {},
+          "tags_all": {}
+        },
+        "after_unknown": {},
+        "before_sensitive": {},
+        "after_sensitive": {}
+      }
+    },
+    {
+      "address": "aws_kms_key.app",
+      "mode": "managed",
+      "type": "aws_kms_key",
+      "name": "app",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "update"
+        ],
+        "before": {
+          "arn": "arn:aws:kms:us-east-1:123456789012:key/0a1b2c3d-1111-2222-3333-444455556666",
+          "deletion_window_in_days": 30,
+          "description": "Application data key",
+          "enable_key_rotation": false,
+          "id": "0a1b2c3d-1111-2222-3333-444455556666",
+          "is_enabled": true,
+          "key_usage": "ENCRYPT_DECRYPT",
+          "tags": {},
+          "tags_all": {}
+        },
+        "after": {
+          "arn": "arn:aws:kms:us-east-1:123456789012:key/0a1b2c3d-1111-2222-3333-444455556666",
+          "deletion_window_in_days": 30,
+          "description": "Application data key",
+          "enable_key_rotation": true,
+          "id": "0a1b2c3d-1111-2222-3333-444455556666",
+          "is_enabled": true,
+          "key_usage": "ENCRYPT_DECRYPT",
+          "tags": {},
+          "tags_all": {}
+        },
+        "after_unknown": {},
+        "before_sensitive": {},
+        "after_sensitive": {}
+      }
+    },
+    {
+      "address": "aws_ssm_parameter.feature_flags",
+      "mode": "managed",
+      "type": "aws_ssm_parameter",
+      "name": "feature_flags",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "forget"
+        ],
+        "before": {
+          "name": "/app/feature-flags",
+          "type": "String",
+          "value": "{}"
+        },
+        "after": null,
+        "after_unknown": false,
+        "before_sensitive": {},
+        "after_sensitive": false
+      },
+      "action_reason": "delete_because_no_resource_config"
+    },
+    {
+      "address": "aws_cloudwatch_log_group.thumbnailer",
+      "mode": "managed",
+      "type": "aws_cloudwatch_log_group",
+      "name": "thumbnailer",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "name": "/aws/lambda/thumbnailer",
+          "retention_in_days": 14
+        },
+        "after_unknown": {
+          "arn": true,
+          "id": true
+        },
+        "before_sensitive": false,
+        "after_sensitive": {}
+      }
+    },
+    {
+      "address": "module.monitoring.aws_cloudwatch_metric_alarm.api_5xx",
+      "module_address": "module.monitoring",
+      "mode": "managed",
+      "type": "aws_cloudwatch_metric_alarm",
+      "name": "api_5xx",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "alarm_name": "api-5xx",
+          "threshold": 5
+        },
+        "after_unknown": {
+          "arn": true,
+          "id": true
+        },
+        "before_sensitive": false,
+        "after_sensitive": {}
+      }
+    },
+    {
+      "address": "module.monitoring.aws_cloudwatch_metric_alarm.api_latency",
+      "module_address": "module.monitoring",
+      "mode": "managed",
+      "type": "aws_cloudwatch_metric_alarm",
+      "name": "api_latency",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "alarm_name": "api-latency-p99",
+          "threshold": 1.5
+        },
+        "after_unknown": {
+          "arn": true,
+          "id": true
+        },
+        "before_sensitive": false,
+        "after_sensitive": {}
+      }
+    }
+  ],
+  "configuration": {
+    "provider_config": {
+      "aws": {
+        "name": "aws",
+        "full_name": "registry.terraform.io/hashicorp/aws",
+        "expressions": {
+          "region": {
+            "constant_value": "us-east-1"
+          }
+        }
+      }
+    },
+    "root_module": {}
+  },
+  "timestamp": "2026-11-04T18:22:41Z",
+  "applyable": true,
+  "complete": true,
+  "errored": false
+}

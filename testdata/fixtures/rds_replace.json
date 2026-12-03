@@ -1,0 +1,333 @@
+{
+  "format_version": "1.2",
+  "terraform_version": "1.9.5",
+  "planned_values": {
+    "root_module": {}
+  },
+  "resource_changes": [
+    {
+      "address": "aws_db_instance.orders",
+      "mode": "managed",
+      "type": "aws_db_instance",
+      "name": "orders",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "delete",
+          "create"
+        ],
+        "before": {
+          "address": "orders-prod.c9akciq32.us-east-1.rds.amazonaws.com",
+          "allocated_storage": 100,
+          "allow_major_version_upgrade": null,
+          "apply_immediately": false,
+          "arn": "arn:aws:rds:us-east-1:123456789012:db:orders-prod",
+          "auto_minor_version_upgrade": true,
+          "availability_zone": "us-east-1a",
+          "backup_retention_period": 7,
+          "backup_window": "03:00-04:00",
+          "ca_cert_identifier": "rds-ca-rsa2048-g1",
+          "copy_tags_to_snapshot": true,
+          "db_name": "orders",
+          "db_subnet_group_name": "orders-prod",
+          "deletion_protection": false,
+          "endpoint": "orders-prod.c9akciq32.us-east-1.rds.amazonaws.com:5432",
+          "engine": "postgres",
+          "engine_version": "15.4",
+          "hosted_zone_id": "Z2R2ITUGPM61AM",
+          "id": "db-ABCDEFGHIJKLMNOPQRSTUVWXY",
+          "identifier": "orders-prod",
+          "instance_class": "db.t3.large",
+          "kms_key_id": "",
+          "multi_az": false,
+          "parameter_group_name": "orders-prod-pg15",
+          "password": "correct-horse-battery-staple",
+          "port": 5432,
+          "publicly_accessible": false,
+          "resource_id": "db-ABCDEFGHIJKLMNOPQRSTUVWXY",
+          "skip_final_snapshot": true,
+          "status": "available",
+          "storage_encrypted": false,
+          "storage_type": "gp3",
+          "tags": {
+            "Environment": "production",
+            "Service": "orders"
+          },
+          "tags_all": {
+            "Environment": "production",
+            "ManagedBy": "terraform",
+            "Service": "orders"
+          },
+          "username": "orders_admin",
+          "vpc_security_group_ids": [
+            "sg-0db1a2b3c4d5e6f70"
+          ]
+        },
+        "after": {
+          "address": null,
+          "allocated_storage": 100,
+          "allow_major_version_upgrade": null,
+          "apply_immediately": false,
+          "arn": null,
+          "auto_minor_version_upgrade": true,
+          "availability_zone": null,
+          "backup_retention_period": 7,
+          "backup_window": "03:00-04:00",
+          "ca_cert_identifier": null,
+          "copy_tags_to_snapshot": true,
+          "db_name": "orders",
+          "db_subnet_group_name": "orders-prod",
+          "deletion_protection": false,
+          "endpoint": null,
+          "engine": "postgres",
+          "engine_version": "15.7",
+          "hosted_zone_id": null,
+          "id": null,
+          "identifier": "orders-prod",
+          "instance_class": "db.r6g.large",
+          "kms_key_id": "arn:aws:kms:us-east-1:123456789012:key/6f1c2d3e-4b5a-6978-8a9b-0c1d2e3f4a5b",
+          "multi_az": true,
+          "parameter_group_name": "orders-prod-pg15",
+          "password": "n3w-Sup3r-S3cret!",
+          "port": 5432,
+          "publicly_accessible": false,
+          "resource_id": null,
+          "skip_final_snapshot": true,
+          "status": null,
+          "storage_encrypted": true,
+          "storage_type": "gp3",
+          "tags": {
+            "Environment": "production",
+            "Service": "orders"
+          },
+          "tags_all": {
+            "Environment": "production",
+            "ManagedBy": "terraform",
+            "Service": "orders"
+          },
+          "username": "orders_admin",
+          "vpc_security_group_ids": [
+            "sg-0db1a2b3c4d5e6f70"
+          ]
+        },
+        "after_unknown": {
+          "address": true,
+          "arn": true,
+          "availability_zone": true,
+          "endpoint": true,
+          "hosted_zone_id": true,
+          "id": true,
+          "resource_id": true,
+          "status": true,
+          "ca_cert_identifier": true,
+          "tags": {},
+          "tags_all": {},
+          "vpc_security_group_ids": [
+            false
+          ]
+        },
+        "before_sensitive": {
+          "password": true,
+          "tags": {},
+          "tags_all": {},
+          "vpc_security_group_ids": [
+            false
+          ]
+        },
+        "after_sensitive": {
+          "password": true,
+          "tags": {},
+          "tags_all": {},
+          "vpc_security_group_ids": [
+            false
+          ]
+        },
+        "replace_paths": [
+          [
+            "storage_encrypted"
+          ],
+          [
+            "kms_key_id"
+          ]
+        ]
+      },
+      "action_reason": "replace_because_cannot_update"
+    },
+    {
+      "address": "aws_db_parameter_group.orders",
+      "mode": "managed",
+      "type": "aws_db_parameter_group",
+      "name": "orders",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "update"
+        ],
+        "before": {
+          "arn": "arn:aws:rds:us-east-1:123456789012:pg:orders-prod-pg15",
+          "description": "Managed by Terraform",
+          "family": "postgres15",
+          "id": "orders-prod-pg15",
+          "name": "orders-prod-pg15",
+          "parameter": [
+            {
+              "apply_method": "immediate",
+              "name": "log_min_duration_statement",
+              "value": "1000"
+            },
+            {
+              "apply_method": "pending-reboot",
+              "name": "rds.force_ssl",
+              "value": "0"
+            }
+          ],
+          "tags": {
+            "Service": "orders"
+          },
+          "tags_all": {
+            "ManagedBy": "terraform",
+            "Service": "orders"
+          }
+        },
+        "after": {
+          "arn": "arn:aws:rds:us-east-1:123456789012:pg:orders-prod-pg15",
+          "description": "Managed by Terraform",
+          "family": "postgres15",
+          "id": "orders-prod-pg15",
+          "name": "orders-prod-pg15",
+          "parameter": [
+            {
+              "apply_method": "immediate",
+              "name": "log_connections",
+              "value": "1"
+            },
+            {
+              "apply_method": "immediate",
+              "name": "log_min_duration_statement",
+              "value": "1000"
+            },
+            {
+              "apply_method": "pending-reboot",
+              "name": "rds.force_ssl",
+              "value": "1"
+            }
+          ],
+          "tags": {
+            "Service": "orders"
+          },
+          "tags_all": {
+            "ManagedBy": "terraform",
+            "Service": "orders"
+          }
+        },
+        "after_unknown": {
+          "parameter": [
+            {},
+            {},
+            {}
+          ],
+          "tags": {},
+          "tags_all": {}
+        },
+        "before_sensitive": {
+          "parameter": [
+            {},
+            {}
+          ],
+          "tags": {},
+          "tags_all": {}
+        },
+        "after_sensitive": {
+          "parameter": [
+            {},
+            {},
+            {}
+          ],
+          "tags": {},
+          "tags_all": {}
+        }
+      }
+    },
+    {
+      "address": "aws_route53_record.orders_db",
+      "mode": "managed",
+      "type": "aws_route53_record",
+      "name": "orders_db",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "update"
+        ],
+        "before": {
+          "alias": [],
+          "allow_overwrite": null,
+          "cidr_routing_policy": [],
+          "failover_routing_policy": [],
+          "fqdn": "orders-db.internal.acme.io",
+          "geolocation_routing_policy": [],
+          "health_check_id": "",
+          "id": "Z0123456789ABCDEFGHIJ_orders-db.internal.acme.io_CNAME",
+          "latency_routing_policy": [],
+          "multivalue_answer_routing_policy": false,
+          "name": "orders-db.internal.acme.io",
+          "records": [
+            "orders-prod.c9akciq32.us-east-1.rds.amazonaws.com"
+          ],
+          "set_identifier": "",
+          "ttl": 300,
+          "type": "CNAME",
+          "weighted_routing_policy": [],
+          "zone_id": "Z0123456789ABCDEFGHIJ"
+        },
+        "after": {
+          "alias": [],
+          "allow_overwrite": null,
+          "cidr_routing_policy": [],
+          "failover_routing_policy": [],
+          "fqdn": "orders-db.internal.acme.io",
+          "geolocation_routing_policy": [],
+          "health_check_id": "",
+          "id": "Z0123456789ABCDEFGHIJ_orders-db.internal.acme.io_CNAME",
+          "latency_routing_policy": [],
+          "multivalue_answer_routing_policy": false,
+          "name": "orders-db.internal.acme.io",
+          "records": null,
+          "set_identifier": "",
+          "ttl": 60,
+          "type": "CNAME",
+          "weighted_routing_policy": [],
+          "zone_id": "Z0123456789ABCDEFGHIJ"
+        },
+        "after_unknown": {
+          "records": true
+        },
+        "before_sensitive": {
+          "records": [
+            false
+          ]
+        },
+        "after_sensitive": {
+          "records": []
+        }
+      }
+    }
+  ],
+  "configuration": {
+    "provider_config": {
+      "aws": {
+        "name": "aws",
+        "full_name": "registry.terraform.io/hashicorp/aws",
+        "expressions": {
+          "region": {
+            "constant_value": "us-east-1"
+          }
+        }
+      }
+    },
+    "root_module": {}
+  },
+  "timestamp": "2026-11-04T18:22:41Z",
+  "applyable": true,
+  "complete": true,
+  "errored": false
+}
